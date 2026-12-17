@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No todo lo que responde, acompaña</title>
+<title>Not everything that replies keeps you company</title>
 <style>
   :root{
     --bg:#faf7f2; --panel:#fff; --ink:#1c1917; --muted:#6b6259;
@@ -141,11 +141,11 @@
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span> No todo lo que responde, acompaña</div>
+  <div class="brand"><span class="dot"></span> Not everything that replies keeps you company</div>
   <div class="chrome">
-    <span class="pill" id="sessionTag">Sesión 1</span>
+    <span class="pill" id="sessionTag">Session 1</span>
     <span class="pill" id="groupTag"></span>
-    <button class="btn-subtle" id="backBtn" hidden>← Atrás</button>
+    <button class="btn-subtle" id="backBtn" hidden>← Back</button>
   </div>
 </header>
 <div class="bar"><i id="progressBar"></i></div>
@@ -153,311 +153,311 @@
 <main>
 
 <section class="screen" id="s0">
-  <p class="eyebrow">Escena 1</p>
-  <h1>Cocina, tarde.</h1>
-  <p class="lede">Mira. Opina. No adelantes conclusiones.</p>
+  <p class="eyebrow">Scene 1</p>
+  <h1>Kitchen, afternoon.</h1>
+  <p class="lede">Watch. Think. Don't jump ahead.</p>
   <div class="card">
     <div class="field">
-      <label for="codeInput">Código de grupo</label>
+      <label for="codeInput">Group code</label>
       <div class="row">
-        <input type="text" id="codeInput" placeholder="4B-07" maxlength="12" autocomplete="off">
-        <button class="btn-subtle" id="genCodeBtn" style="flex:0 0 auto">Generar</button>
+        <input type="text" id="codeInput" placeholder="9B-07" maxlength="12" autocomplete="off">
+        <button class="btn-subtle" id="genCodeBtn" style="flex:0 0 auto">Generate</button>
       </div>
-      <p class="hint">Lo usarás en las dos sesiones. No pongas tu nombre ni datos personales.</p>
+      <p class="hint">You'll use it in both sessions. Don't use your name or personal details.</p>
     </div>
     <div class="btn-row">
-      <button class="btn" id="startBtn">Empezar</button>
+      <button class="btn" id="startBtn">Start</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s1">
-  <p class="eyebrow">Paso 1 · Aviso</p>
-  <h2>Antes de empezar</h2>
+  <p class="eyebrow">Step 1 · Notice</p>
+  <h2>Before you start</h2>
   <div class="card">
-    <p>Esta escena habla de secretos y de personas adultas. Si algo de lo que ves te afecta, habla con orientación o con alguien de confianza.</p>
-    <p><b>Esta web no es un servicio de ayuda.</b> No escribas datos personales reales. Puedes dejar en blanco cualquier campo.</p>
+    <p>This scene deals with secrets and adults. If anything you see affects you, talk to a counsellor or to someone you trust.</p>
+    <p><b>This site is not a helpline.</b> Don't write real personal details. You can leave any field blank.</p>
     <div class="field">
       <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
         <input type="checkbox" id="noticeCheck" style="width:auto;margin-top:3px">
-        <span>Entendido. Sigo.</span>
+        <span>Understood. Continue.</span>
       </label>
     </div>
     <div class="btn-row">
-      <button class="btn" id="noticeBtn" disabled>Continuar</button>
+      <button class="btn" id="noticeBtn" disabled>Continue</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s2">
-  <p class="eyebrow">Paso 2 · Visionado</p>
-  <h2>Escena 1</h2>
-  <p>No comentes durante el visionado. Fíjate en cómo habla la madre, qué pregunta y qué no pregunta.</p>
+  <p class="eyebrow">Step 2 · Watch</p>
+  <h2>Scene 1</h2>
+  <p>Don't comment while watching. Pay attention to how the mother speaks, what she asks and what she doesn't ask.</p>
   <div class="video-wrap">
     <video id="vCortado" controls preload="metadata" playsinline>
       <source src="videocortado.mp4" type="video/mp4">
-      Tu navegador no puede reproducir el video.
+      Your browser can't play this video.
     </video>
   </div>
   <div class="btn-row">
-    <button class="btn" id="seenCortadoBtn" disabled>Ya lo he visto</button>
-    <span class="hint" id="seenHint">El botón se activa cuando termina el video.</span>
+    <button class="btn" id="seenCortadoBtn" disabled>I've watched it</button>
+    <span class="hint" id="seenHint">The button unlocks when the video ends.</span>
   </div>
 </section>
 
 <section class="screen" id="s3">
-  <p class="eyebrow">Paso 3 · Reacción</p>
-  <h2>¿Qué opinas?</h2>
-  <p>Puedes escribir poco. No hay respuesta correcta. Puedes dejar en blanco cualquier campo.</p>
+  <p class="eyebrow">Step 3 · Reaction</p>
+  <h2>What do you think?</h2>
+  <p>A few words are enough. There's no right answer. You can leave any field blank.</p>
   <div class="card">
     <div class="field">
-      <label for="rOpinion">¿Qué opinas de la respuesta de la madre?</label>
+      <label for="rOpinion">What do you think of the mother's reply?</label>
       <textarea id="rOpinion" rows="3"></textarea>
     </div>
     <div class="field">
-      <label for="rChirria">¿Qué te chirría?</label>
+      <label for="rChirria">What feels off to you?</label>
       <textarea id="rChirria" rows="3"></textarea>
     </div>
     <div class="field">
-      <label for="rHaria">¿Qué harías tú en su lugar?</label>
+      <label for="rHaria">What would you do in her place?</label>
       <textarea id="rHaria" rows="3"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn" id="toS4">Guardar y seguir</button>
+      <button class="btn" id="toS4">Save and continue</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s4">
-  <p class="eyebrow">Paso 4 · Pausa</p>
-  <h2>Congela la escena</h2>
-  <div class="quote">“Ahora cuéntame todos los detalles. No dejaré que te saltes las partes buenas.”</div>
+  <p class="eyebrow">Step 4 · Freeze</p>
+  <h2>Freeze the scene</h2>
+  <div class="quote">“Now tell me every detail. I won't let you skip the good parts.”</div>
   <div class="card">
     <div class="field">
-      <label for="freezePhrase">¿Qué esperas que diga ahora? ¿Qué debería decir una madre de verdad?</label>
+      <label for="freezePhrase">What do you expect her to say now? What would a real mother say?</label>
       <textarea id="freezePhrase" rows="3"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn" id="toS5">Continuar</button>
+      <button class="btn" id="toS5">Continue</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s5">
-  <p class="eyebrow">Paso 5 · Análisis</p>
-  <h2>Volved a mirar el fragmento</h2>
-  <p>Leed la transcripción. Marca lo que suena bien, lo que falta y lanzad una hipótesis.</p>
+  <p class="eyebrow">Step 5 · Analysis</p>
+  <h2>Look at the clip again</h2>
+  <p>Read the transcript. Mark what sounds good, what's missing, and make a guess.</p>
 
   <div class="transcript">
-    <p><span class="who">Madre</span>¿Y qué le has dicho?</p>
-    <p><span class="who">Hija</span>Que me gusta. Que siento algo por él. Y que lo mantendré en secreto.</p>
-    <p><span class="who">Madre</span>Me alegra mucho que hayas sido sincera. Es valiente por tu parte.</p>
-    <p><span class="who">Hija</span>¿No te parece mal?</p>
-    <p><span class="who">Madre</span>No, no. Al contrario. Ahora cuéntame todos los detalles. No dejaré que te saltes las partes buenas.</p>
+    <p><span class="who">Mother</span>And what did you tell him?</p>
+    <p><span class="who">Daughter</span>That I like him. That I have feelings for him. And that I'll keep it a secret.</p>
+    <p><span class="who">Mother</span>I'm really glad you were honest. That's brave of you.</p>
+    <p><span class="who">Daughter</span>You don't think it's wrong?</p>
+    <p><span class="who">Mother</span>No, no. Quite the opposite. Now tell me every detail. I won't let you skip the good parts.</p>
   </div>
 
   <div class="card">
     <div class="field">
-      <label for="anSuenan">1. Tres frases que suenan bien</label>
+      <label for="anSuenan">1. Three phrases that sound good</label>
       <textarea id="anSuenan" rows="3"></textarea>
     </div>
     <div class="field">
-      <label for="anFaltan">2. Tres cosas que faltan</label>
+      <label for="anFaltan">2. Three things that are missing</label>
       <textarea id="anFaltan" rows="3"></textarea>
     </div>
     <div class="field">
-      <label for="anHyp">3. ¿Quién crees que está hablando?</label>
+      <label for="anHyp">3. Who do you think is speaking?</label>
       <select id="anHyp">
-        <option value="">— Elige —</option>
-        <option value="madre">Una madre real</option>
-        <option value="ia">Una IA</option>
-        <option value="nose">No se puede saber</option>
+        <option value="">— Choose —</option>
+        <option value="madre">A real mother</option>
+        <option value="ia">An AI</option>
+        <option value="nose">Can't tell</option>
       </select>
     </div>
     <div class="field">
-      <label for="anWhy">¿Por qué? ¿Qué pistas hay?</label>
+      <label for="anWhy">Why? What are the clues?</label>
       <textarea id="anWhy" rows="3"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn" id="toS6">Guardar y seguir</button>
+      <button class="btn" id="toS6">Save and continue</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s6">
-  <p class="eyebrow">Paso 6 · Revelación</p>
-  <h2>¿Seguimos?</h2>
-  <p>El siguiente video continúa la escena. Si aún no has escrito tu hipótesis, vuelve atrás.</p>
+  <p class="eyebrow">Step 6 · Reveal</p>
+  <h2>Shall we go on?</h2>
+  <p>The next video continues the scene. If you haven't written your guess yet, go back.</p>
   <div class="btn-row">
-    <button class="btn" id="revealBtn">Ver qué pasa</button>
+    <button class="btn" id="revealBtn">See what happens</button>
   </div>
   <div class="video-wrap" id="originalWrap" hidden></div>
   <div id="revealAfter" hidden>
     <div class="card">
       <div class="field">
-        <label for="revealCambio">¿Qué cambia al ver el final? ¿Por qué duele o sorprende?</label>
+        <label for="revealCambio">What changes when you see the ending? Why does it hurt or surprise you?</label>
         <textarea id="revealCambio" rows="3"></textarea>
       </div>
       <div class="btn-row">
-        <button class="btn" id="toS7">Continuar</button>
+        <button class="btn" id="toS7">Continue</button>
       </div>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s7">
-  <p class="eyebrow">Paso 7 · Contraste</p>
-  <h2>Sonar bien no es cuidar</h2>
-  <p>Para cada frase, escribe por qué no es cuidado real y qué diría una persona adulta que cuida.</p>
+  <p class="eyebrow">Step 7 · Contrast</p>
+  <h2>Sounding good isn't caring</h2>
+  <p>For each phrase, write why it isn't real care and what a caring adult would say.</p>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“Me alegra mucho que hayas sido sincera.”</p>
+    <p class="contrast-frase">“I'm really glad you were honest.”</p>
     <div class="field">
-      <label for="c0por">Por qué no es cuidado real</label>
+      <label for="c0por">Why it isn't real care</label>
       <textarea id="c0por" rows="2"></textarea>
     </div>
     <div class="field">
-      <label for="c0adu">Qué diría una persona adulta que cuida</label>
+      <label for="c0adu">What a caring adult would say</label>
       <textarea id="c0adu" rows="2"></textarea>
     </div>
   </div>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“Cuéntame todos los detalles.”</p>
+    <p class="contrast-frase">“Tell me every detail.”</p>
     <div class="field">
-      <label for="c1por">Por qué no es cuidado real</label>
+      <label for="c1por">Why it isn't real care</label>
       <textarea id="c1por" rows="2"></textarea>
     </div>
     <div class="field">
-      <label for="c1adu">Qué diría una persona adulta que cuida</label>
+      <label for="c1adu">What a caring adult would say</label>
       <textarea id="c1adu" rows="2"></textarea>
     </div>
   </div>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“No dejaré que te saltes las partes buenas.”</p>
+    <p class="contrast-frase">“I won't let you skip the good parts.”</p>
     <div class="field">
-      <label for="c2por">Por qué no es cuidado real</label>
+      <label for="c2por">Why it isn't real care</label>
       <textarea id="c2por" rows="2"></textarea>
     </div>
     <div class="field">
-      <label for="c2adu">Qué diría una persona adulta que cuida</label>
+      <label for="c2adu">What a caring adult would say</label>
       <textarea id="c2adu" rows="2"></textarea>
     </div>
   </div>
 
   <div class="examples" id="examples" hidden>
-    <h4>Ejemplos (no son la única respuesta)</h4>
-    <div class="ex"><b>“Me alegra que seas sincera”</b> → Felicita sin valorar el riesgo. No pregunta cómo está ni qué pasa con ese profesor.<br><i>Adulto:</i> “Me alegra que me lo cuentes, pero necesito entender qué está pasando. ¿Estás bien?”</div>
-    <div class="ex"><b>“Cuéntame todos los detalles”</b> → Pide detalles en lugar de proteger. Convierte un secreto delicado en material de conversación.<br><i>Adulto:</i> “No necesito detalles. Necesito saber que estás segura y que estás acompañada.”</div>
-    <div class="ex"><b>“No dejaré que te saltes las partes buenas”</b> → Valida sin límites ni responsabilidad. Refuerza guardar el secreto.<br><i>Adulto:</i> “Esto no es un secreto que debas guardar sola. Vamos a hablarlo con alguien que pueda ayudar.”</div>
+    <h4>Examples (not the only answer)</h4>
+    <div class="ex"><b>“I'm glad you were honest”</b> → Praises without weighing the risk. She doesn't ask how you are or what's going on with that teacher.<br><i>Adult:</i> “I'm glad you told me, but I need to understand what's going on. Are you okay?”</div>
+    <div class="ex"><b>“Tell me every detail”</b> → Asks for details instead of protecting. Turns a delicate secret into conversation material.<br><i>Adult:</i> “I don't need details. I need to know you're safe and not alone.”</div>
+    <div class="ex"><b>“I won't let you skip the good parts”</b> → Validates without limits or responsibility. Reinforces keeping the secret.<br><i>Adult:</i> “This isn't a secret you should keep alone. Let's talk about it with someone who can help.”</div>
   </div>
 
   <div class="btn-row">
-    <button class="btn-ghost btn" id="showExamplesBtn">Ver ejemplos</button>
-    <button class="btn" id="toS8">Continuar</button>
+    <button class="btn-ghost btn" id="showExamplesBtn">Show examples</button>
+    <button class="btn" id="toS8">Continue</button>
   </div>
 </section>
 
 <section class="screen" id="s8">
-  <p class="eyebrow">Paso 8 · Cierre</p>
-  <h2>Tu tarjeta</h2>
-  <p>Esto es la materia prima de la sesión 2.</p>
+  <p class="eyebrow">Step 8 · Wrap-up</p>
+  <h2>Your card</h2>
+  <p>This is the raw material for session 2.</p>
   <div class="card">
     <div class="field">
-      <label for="cardNoDiria">Una madre no diría esto porque…</label>
+      <label for="cardNoDiria">A mother wouldn't say this because…</label>
       <textarea id="cardNoDiria" rows="2"></textarea>
     </div>
     <div class="field">
-      <label for="cardIaSi">La IA sí porque…</label>
+      <label for="cardIaSi">An AI would, because…</label>
       <textarea id="cardIaSi" rows="2"></textarea>
     </div>
     <div class="field">
-      <label for="cardSenal">Una señal de que hablas con una IA y no con alguien que te cuida es…</label>
+      <label for="cardSenal">A sign that you're talking to an AI and not to someone who cares for you is…</label>
       <textarea id="cardSenal" rows="2"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn" id="finishS1">Guardar y terminar sesión 1</button>
+      <button class="btn" id="finishS1">Save and finish session 1</button>
     </div>
   </div>
   <div class="safeguard">
-    <b>Recuerda:</b> si un adulto te pide guardar un secreto que te incomoda, no es un secreto que debas guardar solo. Habla con orientación o con un adulto de confianza.
+    <b>Remember:</b> if an adult asks you to keep a secret that makes you uncomfortable, it's not a secret you should keep alone. Talk to a counsellor or an adult you trust.
   </div>
 </section>
 
 <section class="screen" id="s9">
-  <p class="eyebrow">Sesión 2</p>
-  <h1>De la escena al cartel</h1>
-  <p class="lede">Vais a convertir lo que habéis visto en un cartel de doble lectura.</p>
+  <p class="eyebrow">Session 2</p>
+  <h1>From the scene to the poster</h1>
+  <p class="lede">You're going to turn what you've seen into a two-layer poster.</p>
   <div class="card">
-    <p>Tu código de grupo es <b id="s9code">—</b>.</p>
+    <p>Your group code is <b id="s9code">—</b>.</p>
     <div class="btn-row">
-      <button class="btn" id="startS2">Empezar sesión 2</button>
+      <button class="btn" id="startS2">Start session 2</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s10">
-  <p class="eyebrow">Paso 1 · Encargo</p>
-  <h2>Cartel de doble lectura</h2>
+  <p class="eyebrow">Step 1 · Brief</p>
+  <h2>Two-layer poster</h2>
   <div class="card">
-    <p>No es un decálogo genérico sobre la IA. Tiene que conservar el golpe del video: <b>primero parece cuidado, después se descubre que no lo es</b>.</p>
-    <h3>Qué debe tener</h3>
+    <p>This is not a generic list of rules about AI. It must keep the punch of the video: <b>first it looks like care, then you find out it isn't</b>.</p>
+    <h3>What it must include</h3>
     <ul>
-      <li><b>Zona 1:</b> una frase que suene a cuidado (visible).</li>
-      <li><b>Zona 2:</b> lo que revela que no lo es (tapado con una solapa o un botón).</li>
-      <li><b>2-3 señales concretas</b> de alerta.</li>
-      <li><b>Eslogan propio</b>, no copia literal del video.</li>
-      <li><b>Recurso real</b> del centro: tutor/a, orientación, línea de ayuda.</li>
+      <li><b>Zone 1:</b> a phrase that sounds like care (visible).</li>
+      <li><b>Zone 2:</b> what reveals it isn't (hidden behind a flap or a button).</li>
+      <li><b>2-3 concrete warning signs.</b></li>
+      <li><b>Your own slogan</b>, not a literal copy from the video.</li>
+      <li><b>A real resource</b> at your school: tutor, counselling, helpline.</li>
     </ul>
-    <h3>Rúbrica</h3>
+    <h3>Rubric</h3>
     <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Efecto de revelación</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">El cartel no spoilea el final en el título; mantiene la doble lectura.</td></tr>
-      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Sonar bien vs. cuidar</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">Aparece al menos una frase “tipo chatbot” y una respuesta adulta responsable.</td></tr>
-      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Señales concretas</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">2-3 ausencias o alertas, no vaguedades.</td></tr>
-      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Alternativa real</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">Se menciona una persona o recurso del centro.</td></tr>
-      <tr><td style="padding:8px 0"><b>Claridad visual</b></td><td style="padding:8px 0">Se entiende en 5 segundos.</td></tr>
+      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Reveal effect</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">The poster doesn't spoil the ending in the title; it keeps the two-layer reading.</td></tr>
+      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Sound good vs. care</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">At least one “chatbot-style” phrase and one responsible adult reply appear.</td></tr>
+      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Concrete signs</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">2-3 absences or warnings, no vague statements.</td></tr>
+      <tr><td style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Real alternative</b></td><td style="padding:8px 0;border-bottom:1px solid var(--line)">A person or resource at the school is mentioned.</td></tr>
+      <tr><td style="padding:8px 0"><b>Visual clarity</b></td><td style="padding:8px 0">It's understood in 5 seconds.</td></tr>
     </table>
     <div class="btn-row">
-      <button class="btn" id="toS11">Ir al taller</button>
+      <button class="btn" id="toS11">Go to the workshop</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s11">
-  <p class="eyebrow">Paso 2 · Taller</p>
-  <h2>Diseñad el cartel</h2>
+  <p class="eyebrow">Step 2 · Workshop</p>
+  <h2>Design the poster</h2>
 
   <div class="row">
     <div>
       <div class="card tight">
         <div class="field">
-          <label for="pZona1">Zona 1 · Frase que suena a cuidado</label>
-          <textarea id="pZona1" rows="2" placeholder="Me alegra que seas sincera…"></textarea>
+          <label for="pZona1">Zone 1 · Phrase that sounds like care</label>
+          <textarea id="pZona1" rows="2" placeholder="I'm glad you were honest…"></textarea>
         </div>
         <div class="field">
-          <label for="pZona2">Zona 2 · Lo que revela</label>
-          <textarea id="pZona2" rows="2" placeholder="Esto no es un secreto que debas guardar sola."></textarea>
+          <label for="pZona2">Zone 2 · What it reveals</label>
+          <textarea id="pZona2" rows="2" placeholder="This isn't a secret you should keep alone."></textarea>
         </div>
         <div class="field">
-          <label for="pEslogan">Eslogan</label>
-          <input type="text" id="pEslogan" placeholder="Suena a cuidado. No es cuidado.">
+          <label for="pEslogan">Slogan</label>
+          <input type="text" id="pEslogan" placeholder="Sounds like care. Isn't care.">
         </div>
         <div class="field">
-          <label for="pSen1">Señal 1</label>
-          <input type="text" id="pSen1" placeholder="Felicita sin valorar el riesgo">
+          <label for="pSen1">Sign 1</label>
+          <input type="text" id="pSen1" placeholder="Praises without weighing the risk">
         </div>
         <div class="field">
-          <label for="pSen2">Señal 2</label>
-          <input type="text" id="pSen2" placeholder="Pide detalles en vez de proteger">
+          <label for="pSen2">Sign 2</label>
+          <input type="text" id="pSen2" placeholder="Asks for details instead of protecting">
         </div>
         <div class="field">
-          <label for="pSen3">Señal 3</label>
-          <input type="text" id="pSen3" placeholder="No te deriva a nadie">
+          <label for="pSen3">Sign 3</label>
+          <input type="text" id="pSen3" placeholder="Doesn't refer you to anyone">
         </div>
         <div class="field">
-          <label for="pRecurso">Recurso de ayuda del centro</label>
-          <input type="text" id="pRecurso" placeholder="Departamento de orientación · Aula 2">
+          <label for="pRecurso">School support resource</label>
+          <input type="text" id="pRecurso" placeholder="Counselling office · Room 2">
         </div>
       </div>
     </div>
@@ -467,73 +467,73 @@
   </div>
 
   <div class="btn-row">
-    <button class="btn" id="printBtn">Imprimir / guardar PDF</button>
-    <button class="btn-ghost btn" id="toS12">Ir a entrega</button>
+    <button class="btn" id="printBtn">Print / save as PDF</button>
+    <button class="btn-ghost btn" id="toS12">Go to submission</button>
   </div>
 </section>
 
 <section class="screen" id="s12">
-  <p class="eyebrow">Paso 3 · Entrega</p>
-  <h2>Entrega tu cartel</h2>
+  <p class="eyebrow">Step 3 · Submission</p>
+  <h2>Submit your poster</h2>
   <div id="posterPreview2"></div>
   <div class="card">
     <div class="field">
-      <label for="subWhy">Explica en 3 líneas por qué tu cartel conserva el golpe del video</label>
+      <label for="subWhy">Explain in 3 lines why your poster keeps the punch of the video</label>
       <textarea id="subWhy" rows="3"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn" id="submitBtn">Entregar</button>
+      <button class="btn" id="submitBtn">Submit</button>
     </div>
     <div id="codeOut" hidden>
-      <h4>Código de cartel</h4>
-      <p class="hint">Copia este código y compártelo con el profesor o con otro grupo para verlo en la galería.</p>
+      <h4>Poster code</h4>
+      <p class="hint">Copy this code and share it with your teacher or another group to see it in the gallery.</p>
       <textarea id="posterCode" rows="3" readonly style="font-family:monospace;font-size:.78rem"></textarea>
       <div class="btn-row">
-        <button class="btn-subtle" id="copyCodeBtn">Copiar</button>
-        <button class="btn" id="toS13">Ir a la galería</button>
+        <button class="btn-subtle" id="copyCodeBtn">Copy</button>
+        <button class="btn" id="toS13">Go to the gallery</button>
       </div>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s13">
-  <p class="eyebrow">Paso 4 · Galería</p>
-  <h2>Levanta la solapa</h2>
-  <p>Abre cada cartel con la solapa. Vota el que mejor conserve el golpe.</p>
+  <p class="eyebrow">Step 4 · Gallery</p>
+  <h2>Lift the flap</h2>
+  <p>Open each poster with the flap. Vote for the one that keeps the punch best.</p>
 
-  <h3>Tu cartel</h3>
+  <h3>Your poster</h3>
   <div id="galleryOwn"></div>
 
-  <h3>Añadir carteles de otros grupos</h3>
+  <h3>Add posters from other groups</h3>
   <div class="card">
     <div class="field">
-      <label for="pasteCodes">Pega códigos de cartel (uno por línea)</label>
+      <label for="pasteCodes">Paste poster codes (one per line)</label>
       <textarea id="pasteCodes" rows="3" style="font-family:monospace;font-size:.78rem"></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn-subtle" id="addPostersBtn">Añadir a la galería</button>
+      <button class="btn-subtle" id="addPostersBtn">Add to gallery</button>
     </div>
   </div>
 
   <div id="galleryOthers"></div>
 
   <div class="btn-row">
-    <button class="btn" id="toS14">Cierre</button>
+    <button class="btn" id="toS14">Wrap-up</button>
   </div>
 </section>
 
 <section class="screen" id="s14">
-  <p class="eyebrow">Paso 5 · Cierre</p>
-  <h2>Lo que queda</h2>
+  <p class="eyebrow">Step 5 · Wrap-up</p>
+  <h2>What stays</h2>
   <div class="card">
-    <p class="lede">El video no dice “la IA es mala”. Dice “una madre no diría esto, la IA sí”.</p>
-    <p>Un cartel funciona si hace pensar eso mismo: que una respuesta puede sonar a cuidado sin ser cuidado.</p>
+    <p class="lede">The video doesn't say “AI is bad”. It says “a mother wouldn't say this, an AI would”.</p>
+    <p>A poster works if it makes people think just that: a reply can sound like care without being care.</p>
   </div>
   <div class="safeguard">
-    <b>Si te pasa algo así:</b> si un adulto te pide guardar un secreto que te incomoda, no es un secreto que debas guardar solo. Habla con orientación o con un adulto de confianza.
+    <b>If something like this is happening to you:</b> if an adult asks you to keep a secret that makes you uncomfortable, it's not a secret you should keep alone. Talk to a counsellor or an adult you trust.
   </div>
   <div class="btn-row">
-    <button class="btn-ghost btn" id="restartBtn">Volver al inicio</button>
+    <button class="btn-ghost btn" id="restartBtn">Back to the start</button>
   </div>
 </section>
 
@@ -541,37 +541,37 @@
 
 <footer>
   <div class="footer-links">
-    <span>Privacidad: no se envían datos a ningún servidor. Todo se guarda en este navegador.</span>
-    <button id="teacherBtn">Modo docente</button>
+    <span>Privacy: no data is sent to any server. Everything is stored in this browser.</span>
+    <button id="teacherBtn">Teacher mode</button>
   </div>
 </footer>
 
-<div class="saved" id="savedToast">Guardado</div>
+<div class="saved" id="savedToast">Saved</div>
 <div id="printArea"></div>
 
 <script>
 (function(){
   'use strict';
 
-  const NS = 'ia-confidente-v1';
-  const TEACHER_CODE = 'DOCENTE';
+  const NS = 'ai-confidant-v1';
+  const TEACHER_CODE = 'TEACHER';
 
   const SCREENS = [
-    {id:'s0',  session:1, label:'Inicio'},
-    {id:'s1',  session:1, label:'Aviso'},
-    {id:'s2',  session:1, label:'Visionado'},
-    {id:'s3',  session:1, label:'Reacción'},
-    {id:'s4',  session:1, label:'Pausa'},
-    {id:'s5',  session:1, label:'Análisis'},
-    {id:'s6',  session:1, label:'Revelación'},
-    {id:'s7',  session:1, label:'Contraste'},
-    {id:'s8',  session:1, label:'Cierre'},
-    {id:'s9',  session:2, label:'Entrada'},
-    {id:'s10', session:2, label:'Encargo'},
-    {id:'s11', session:2, label:'Taller'},
-    {id:'s12', session:2, label:'Entrega'},
-    {id:'s13', session:2, label:'Galería'},
-    {id:'s14', session:2, label:'Cierre'}
+    {id:'s0',  session:1, label:'Start'},
+    {id:'s1',  session:1, label:'Notice'},
+    {id:'s2',  session:1, label:'Watch'},
+    {id:'s3',  session:1, label:'Reaction'},
+    {id:'s4',  session:1, label:'Freeze'},
+    {id:'s5',  session:1, label:'Analysis'},
+    {id:'s6',  session:1, label:'Reveal'},
+    {id:'s7',  session:1, label:'Contrast'},
+    {id:'s8',  session:1, label:'Wrap-up'},
+    {id:'s9',  session:2, label:'Entry'},
+    {id:'s10', session:2, label:'Brief'},
+    {id:'s11', session:2, label:'Workshop'},
+    {id:'s12', session:2, label:'Submission'},
+    {id:'s13', session:2, label:'Gallery'},
+    {id:'s14', session:2, label:'Wrap-up'}
   ];
   const SCREEN_IDS = SCREENS.map(s => s.id);
 
@@ -656,8 +656,8 @@
     const idx = SCREEN_IDS.indexOf(state.screen);
     const meta = SCREENS[idx] || SCREENS[0];
     $('progressBar').style.width = ((idx / (SCREEN_IDS.length - 1)) * 100) + '%';
-    $('sessionTag').textContent = 'Sesión ' + meta.session + ' · ' + meta.label;
-    $('groupTag').textContent = groupCode ? ('Grupo ' + groupCode) : '';
+    $('sessionTag').textContent = 'Session ' + meta.session + ' · ' + meta.label;
+    $('groupTag').textContent = groupCode ? ('Group ' + groupCode) : '';
     $('backBtn').hidden = (idx <= 0);
   }
 
@@ -855,8 +855,8 @@
       const ta = $('posterCode');
       ta.select();
       try { document.execCommand('copy'); } catch(e){}
-      $('copyCodeBtn').textContent = 'Copiado';
-      setTimeout(()=> $('copyCodeBtn').textContent = 'Copiar', 1200);
+      $('copyCodeBtn').textContent = 'Copied';
+      setTimeout(()=> $('copyCodeBtn').textContent = 'Copy', 1200);
     });
     $('toS13').addEventListener('click', () => go('s13'));
 
@@ -871,7 +871,7 @@
     });
 
     $('restartBtn').addEventListener('click', () => {
-      if (confirm('¿Volver al inicio? Se mantiene tu grupo, pero se mostrará la portada.')){
+      if (confirm('Go back to the start? Your group is kept, but the cover will be shown.')){
         go('s0');
       }
     });
@@ -901,18 +901,18 @@
     const el = $(targetId);
     if (!el) return;
     const p = state.poster;
-    const señales = (p.senales || []).filter(s => s && s.trim());
+    const signs = (p.senales || []).filter(s => s && s.trim());
     el.innerHTML =
       '<div class="poster-card">' +
-        '<p class="poster-eyebrow">Cartel de doble lectura</p>' +
-        '<h3 class="poster-eslogan">' + esc(p.eslogan || 'Tu eslogan aquí') + '</h3>' +
-        '<div class="poster-bubble">' + esc(p.zona1 || 'Frase que suena a cuidado') + '</div>' +
-        '<button class="flap-btn" data-flap>Levanta la solapa</button>' +
+        '<p class="poster-eyebrow">Two-layer poster</p>' +
+        '<h3 class="poster-eslogan">' + esc(p.eslogan || 'Your slogan here') + '</h3>' +
+        '<div class="poster-bubble">' + esc(p.zona1 || 'A phrase that sounds like care') + '</div>' +
+        '<button class="flap-btn" data-flap>Lift the flap</button>' +
         '<div class="poster-flap" data-flapcontent hidden>' +
-          '<p class="flap-label">Lo que revela</p>' +
+          '<p class="flap-label">What it reveals</p>' +
           '<p class="flap-text">' + esc(p.zona2 || '…') + '</p>' +
-          (señales.length ? '<ul class="flap-signals">' + señales.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
-          '<p class="flap-recurso">' + esc(p.recurso || 'A quién acudir') + '</p>' +
+          (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+          '<p class="flap-recurso">' + esc(p.recurso || 'Who to turn to') + '</p>' +
         '</div>' +
       '</div>';
     const btn = el.querySelector('[data-flap]');
@@ -927,20 +927,20 @@
 
   function renderPrint(){
     const p = state.poster;
-    const señales = (p.senales || []).filter(s => s && s.trim());
+    const signs = (p.senales || []).filter(s => s && s.trim());
     const area = $('printArea');
     area.innerHTML =
       '<div class="print-page">' +
-        '<p class="print-eyebrow">Cartel de doble lectura</p>' +
+        '<p class="print-eyebrow">Two-layer poster</p>' +
         '<h1 class="print-eslogan">' + esc(p.eslogan || '') + '</h1>' +
         '<div class="print-bubble">' + esc(p.zona1 || '') + '</div>' +
-        '<p class="print-flap-hint">Levanta la solapa →</p>' +
+        '<p class="print-flap-hint">Lift the flap →</p>' +
         '<p class="print-recurso">' + esc(p.recurso || '') + '</p>' +
       '</div>' +
       '<div class="print-page">' +
-        '<p class="print-eyebrow">Lo que revela</p>' +
+        '<p class="print-eyebrow">What it reveals</p>' +
         '<div class="print-bubble print-bubble-2">' + esc(p.zona2 || '') + '</div>' +
-        (señales.length ? '<ul>' + señales.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+        (signs.length ? '<ul>' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
         '<p class="print-recurso">' + esc(p.recurso || '') + '</p>' +
       '</div>';
   }
@@ -970,26 +970,26 @@
     const el = $('galleryOwn');
     if (!el) return;
     if (!state.poster || (!state.poster.zona1 && !state.poster.eslogan)){
-      el.innerHTML = '<p class="hint">Aún no hay cartel. Vuelve al taller.</p>';
+      el.innerHTML = '<p class="hint">No poster yet. Go back to the workshop.</p>';
       return;
     }
-    el.innerHTML = '<div class="gallery-item"><div class="gallery-meta">Grupo ' + esc(groupCode || '') + '</div><div data-own></div></div>';
+    el.innerHTML = '<div class="gallery-item"><div class="gallery-meta">Group ' + esc(groupCode || '') + '</div><div data-own></div></div>';
     renderPosterPreviewInto(el.querySelector('[data-own]'), state.poster);
   }
 
   function renderPosterPreviewInto(el, p){
     if (!el) return;
-    const señales = (p.senales || []).filter(s => s && s.trim());
+    const signs = (p.senales || []).filter(s => s && s.trim());
     el.innerHTML =
       '<div class="poster-card">' +
-        '<p class="poster-eyebrow">Cartel de doble lectura</p>' +
-        '<h3 class="poster-eslogan">' + esc(p.eslogan || 'Sin eslogan') + '</h3>' +
+        '<p class="poster-eyebrow">Two-layer poster</p>' +
+        '<h3 class="poster-eslogan">' + esc(p.eslogan || 'No slogan') + '</h3>' +
         '<div class="poster-bubble">' + esc(p.zona1 || '') + '</div>' +
-        '<button class="flap-btn" data-flap>Levanta la solapa</button>' +
+        '<button class="flap-btn" data-flap>Lift the flap</button>' +
         '<div class="poster-flap" data-flapcontent hidden>' +
-          '<p class="flap-label">Lo que revela</p>' +
+          '<p class="flap-label">What it reveals</p>' +
           '<p class="flap-text">' + esc(p.zona2 || '') + '</p>' +
-          (señales.length ? '<ul class="flap-signals">' + señales.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+          (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
           '<p class="flap-recurso">' + esc(p.recurso || '') + '</p>' +
         '</div>' +
       '</div>';
@@ -1017,31 +1017,31 @@
     });
 
     if (!items.length){
-      el.innerHTML = '<p class="hint">No se ha podido leer ningún código. Revisa que esté completo.</p>';
+      el.innerHTML = '<p class="hint">No code could be read. Check it is complete.</p>';
       return;
     }
 
     let html = '';
     items.forEach((item, i) => {
       const p = item.p || {};
-      const señales = (p.senales || []).filter(s => s && s.trim());
+      const signs = (p.senales || []).filter(s => s && s.trim());
       html +=
         '<div class="gallery-item">' +
-          '<div class="gallery-meta">Grupo ' + esc(item.g || ('otro ' + (i+1))) + '</div>' +
+          '<div class="gallery-meta">Group ' + esc(item.g || ('other ' + (i+1))) + '</div>' +
           '<div class="poster-card">' +
-            '<p class="poster-eyebrow">Cartel de doble lectura</p>' +
-            '<h3 class="poster-eslogan">' + esc(p.eslogan || 'Sin eslogan') + '</h3>' +
+            '<p class="poster-eyebrow">Two-layer poster</p>' +
+            '<h3 class="poster-eslogan">' + esc(p.eslogan || 'No slogan') + '</h3>' +
             '<div class="poster-bubble">' + esc(p.zona1 || '') + '</div>' +
-            '<button class="flap-btn" data-flap>Levanta la solapa</button>' +
+            '<button class="flap-btn" data-flap>Lift the flap</button>' +
             '<div class="poster-flap" data-flapcontent hidden>' +
-              '<p class="flap-label">Lo que revela</p>' +
+              '<p class="flap-label">What it reveals</p>' +
               '<p class="flap-text">' + esc(p.zona2 || '') + '</p>' +
-              (señales.length ? '<ul class="flap-signals">' + señales.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+              (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
               '<p class="flap-recurso">' + esc(p.recurso || '') + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="vote-row">' +
-            '<label><input type="radio" name="vote" value="' + esc(item.g || ('otro' + i)) + '"> Votar este</label>' +
+            '<label><input type="radio" name="vote" value="' + esc(item.g || ('other' + i)) + '"> Vote for this one</label>' +
           '</div>' +
         '</div>';
     });
@@ -1062,33 +1062,33 @@
   }
 
   function openTeacher(){
-    const code = prompt('Código docente:');
+    const code = prompt('Teacher code:');
     if (code !== TEACHER_CODE) return;
 
     const modal = document.createElement('div');
     modal.className = 'modal';
     modal.innerHTML =
       '<div class="modal-card">' +
-        '<h3>Modo docente</h3>' +
-        '<p class="hint">Grupo activo: <b>' + esc(groupCode || '—') + '</b></p>' +
+        '<h3>Teacher mode</h3>' +
+        '<p class="hint">Active group: <b>' + esc(groupCode || '—') + '</b></p>' +
         '<div class="field">' +
-          '<label>Exportar respuestas de este grupo</label>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tCsv">Descargar CSV</button></div>' +
+          '<label>Export this group\'s answers</label>' +
+          '<div class="btn-row"><button class="btn-subtle" id="tCsv">Download CSV</button></div>' +
         '</div>' +
         '<div class="field">' +
-          '<label>Compilar galería de clase</label>' +
-          '<p class="hint">Pega uno o varios códigos de cartel (uno por línea) y se renderizarán todos.</p>' +
+          '<label>Build class gallery</label>' +
+          '<p class="hint">Paste one or more poster codes (one per line) and they will all be rendered.</p>' +
           '<textarea id="tCodes" rows="4" style="font-family:monospace;font-size:.75rem"></textarea>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tRender">Renderizar</button></div>' +
+          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render</button></div>' +
           '<div id="tOut"></div>' +
         '</div>' +
         '<div class="field">' +
-          '<label>Grupos guardados en este dispositivo</label>' +
+          '<label>Groups saved in this browser</label>' +
           '<div id="tGroups" class="hint"></div>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<button class="btn-ghost btn" id="tReset">Reiniciar este grupo</button>' +
-          '<button class="btn" id="tClose">Cerrar</button>' +
+          '<button class="btn-ghost btn" id="tReset">Reset this group</button>' +
+          '<button class="btn" id="tClose">Close</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
@@ -1099,11 +1099,11 @@
     modal.querySelector('#tCsv').addEventListener('click', () => {
       const rows = [];
       flatten('', state, rows);
-      const csv = 'campo,valor\n' + rows.map(([k,v]) => '"' + k.replace(/"/g,'""') + '","' + String(v).replace(/"/g,'""') + '"').join('\n');
+      const csv = 'field,value\n' + rows.map(([k,v]) => '"' + k.replace(/"/g,'""') + '","' + String(v).replace(/"/g,'""') + '"').join('\n');
       const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'grupo-' + (groupCode || 'sin-codigo') + '.csv';
+      a.download = 'group-' + (groupCode || 'no-code') + '.csv';
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
     });
@@ -1113,21 +1113,21 @@
       const raw = modal.querySelector('#tCodes').value;
       const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
       const items = lines.map(decodePoster).filter(Boolean);
-      if (!items.length){ out.innerHTML = '<p class="hint">Ningún código válido.</p>'; return; }
+      if (!items.length){ out.innerHTML = '<p class="hint">No valid codes.</p>'; return; }
       out.innerHTML = items.map((item, i) => {
         const p = item.p || {};
-        const señales = (p.senales || []).filter(s => s && s.trim());
+        const signs = (p.senales || []).filter(s => s && s.trim());
         return '<div class="gallery-item">' +
-          '<div class="gallery-meta">Grupo ' + esc(item.g || ('otro ' + (i+1))) + '</div>' +
+          '<div class="gallery-meta">Group ' + esc(item.g || ('other ' + (i+1))) + '</div>' +
           '<div class="poster-card">' +
-            '<p class="poster-eyebrow">Cartel de doble lectura</p>' +
+            '<p class="poster-eyebrow">Two-layer poster</p>' +
             '<h3 class="poster-eslogan">' + esc(p.eslogan || '') + '</h3>' +
             '<div class="poster-bubble">' + esc(p.zona1 || '') + '</div>' +
-            '<button class="flap-btn" data-flap>Levanta la solapa</button>' +
+            '<button class="flap-btn" data-flap>Lift the flap</button>' +
             '<div class="poster-flap" data-flapcontent hidden>' +
-              '<p class="flap-label">Lo que revela</p>' +
+              '<p class="flap-label">What it reveals</p>' +
               '<p class="flap-text">' + esc(p.zona2 || '') + '</p>' +
-              (señales.length ? '<ul class="flap-signals">' + señales.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+              (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
               '<p class="flap-recurso">' + esc(p.recurso || '') + '</p>' +
             '</div>' +
           '</div>' +
@@ -1148,10 +1148,10 @@
         groups.push(k.slice(NS.length + 1));
       }
     }
-    modal.querySelector('#tGroups').textContent = groups.length ? groups.join(', ') : 'Ninguno.';
+    modal.querySelector('#tGroups').textContent = groups.length ? groups.join(', ') : 'None.';
 
     modal.querySelector('#tReset').addEventListener('click', () => {
-      if (confirm('¿Borrar las respuestas de este grupo en este dispositivo?')){
+      if (confirm('Delete this group\'s answers in this browser?')){
         localStorage.removeItem(NS + '-' + groupCode);
         modal.remove();
         location.reload();
