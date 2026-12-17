@@ -67,6 +67,13 @@
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
   .video-wrap{background:#000;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:16px 0}
   video{display:block;width:100%;height:auto;background:#000}
+  video::cue{
+    background:rgba(28,25,23,.85);color:#fff;font-family:var(--sans);
+    font-size:1rem;line-height:1.35;padding:2px 6px;border-radius:4px;
+  }
+  video::cue(v[voice="Mother"]){color:#ffd9b3}
+  video::cue(v[voice="Daughter"]){color:#c9e6ff}
+  video::cue(v[voice="Narrator"]){color:#ffb3b3;font-weight:700}
   .quote{
     border-left:3px solid var(--accent);background:var(--accent-soft);
     padding:12px 16px;border-radius:0 10px 10px 0;font-family:var(--serif);font-size:1.05rem;
@@ -116,6 +123,7 @@
   .footer-links button:hover{color:var(--accent)}
   .safeguard{background:#fff8f1;border:1px solid #f0d8c4;border-radius:12px;padding:14px 16px;font-size:.9rem;margin-top:20px}
   .safeguard b{color:var(--accent)}
+  .autosave{font-size:.78rem;color:var(--muted);margin-top:8px}
   #printArea{display:none}
 
   @media print{
@@ -163,11 +171,17 @@
         <input type="text" id="codeInput" placeholder="9B-07" maxlength="12" autocomplete="off">
         <button class="btn-subtle" id="genCodeBtn" style="flex:0 0 auto">Generate</button>
       </div>
-      <p class="hint">You'll use it in both sessions. Don't use your name or personal details.</p>
+      <p class="hint">You'll use it in both sessions. Use a code like 9B-07, no names or personal details.</p>
+    </div>
+    <div class="field">
+      <label for="membersInput">Names of the group members</label>
+      <input type="text" id="membersInput" placeholder="Alex, Sam, Jordan" maxlength="120" autocomplete="off">
+      <p class="hint">First names only. Don't write surnames or personal details. Required to start.</p>
     </div>
     <div class="btn-row">
       <button class="btn" id="startBtn">Start</button>
     </div>
+    <p class="autosave">Your progress is saved automatically in this browser. Nothing is sent to any server.</p>
   </div>
 </section>
 
@@ -194,8 +208,9 @@
   <h2>Scene 1</h2>
   <p>Don't comment while watching. Pay attention to how the mother speaks, what she asks and what she doesn't ask.</p>
   <div class="video-wrap">
-    <video id="vCortado" controls preload="metadata" playsinline>
+    <video id="vCortado" controls preload="metadata" playsinline crossorigin="anonymous">
       <source src="videocortado.mp4" type="video/mp4">
+      <track kind="subtitles" src="videocortado.vtt" srclang="en" label="English" default>
       Your browser can't play this video.
     </video>
   </div>
@@ -234,7 +249,7 @@
   <div class="quote">“Now tell me every detail. I won't let you skip the good parts.”</div>
   <div class="card">
     <div class="field">
-      <label for="freezePhrase">What do you expect her to say now? What would a real mother say?</label>
+      <label for="freezePhrase">What do you expect her to say now?</label>
       <textarea id="freezePhrase" rows="3"></textarea>
     </div>
     <div class="btn-row">
@@ -378,7 +393,9 @@
     </div>
     <div class="btn-row">
       <button class="btn" id="finishS1">Save and finish session 1</button>
+      <button class="btn-ghost btn pdf-btn" type="button">Download answers as PDF</button>
     </div>
+    <p class="hint">When the print window opens, choose “Save as PDF” as the destination.</p>
   </div>
   <div class="safeguard">
     <b>Remember:</b> if an adult asks you to keep a secret that makes you uncomfortable, it's not a secret you should keep alone. Talk to a counsellor or an adult you trust.
@@ -467,7 +484,7 @@
   </div>
 
   <div class="btn-row">
-    <button class="btn" id="printBtn">Print / save as PDF</button>
+    <button class="btn" id="printBtn">Print / save poster as PDF</button>
     <button class="btn-ghost btn" id="toS12">Go to submission</button>
   </div>
 </section>
@@ -533,8 +550,10 @@
     <b>If something like this is happening to you:</b> if an adult asks you to keep a secret that makes you uncomfortable, it's not a secret you should keep alone. Talk to a counsellor or an adult you trust.
   </div>
   <div class="btn-row">
+    <button class="btn pdf-btn" type="button">Download answers as PDF</button>
     <button class="btn-ghost btn" id="restartBtn">Back to the start</button>
   </div>
+  <p class="hint">When the print window opens, choose “Save as PDF” as the destination.</p>
 </section>
 
 </main>
@@ -579,9 +598,15 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
     {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
   ));
+  const nl2br = s => {
+    const t = (s == null ? '' : String(s)).trim();
+    if (!t) return '<span style="color:#999">(no answer)</span>';
+    return esc(t).replace(/\n/g, '<br>');
+  };
 
   const DEFAULT_STATE = () => ({
     groupCode: '',
+    members: '',
     screen: 's0',
     notice: false,
     videoSeen: false,
@@ -606,7 +631,10 @@
   let state = null;
 
   function deepMerge(base, over){
-    const out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+    if (over == null) return base;
+    if (Array.isArray(base)) return Array.isArray(over) ? over.slice() : base.slice();
+    if (typeof base !== 'object' || base === null) return over;
+    const out = Object.assign({}, base);
     for (const k in over){
       const b = base[k], o = over[k];
       if (o && typeof o === 'object' && !Array.isArray(o) &&
@@ -619,6 +647,10 @@
     return out;
   }
 
+  function storageKey(){
+    return groupCode ? (NS + '-' + groupCode) : (NS + '-draft');
+  }
+
   function loadState(code){
     try {
       const raw = localStorage.getItem(NS + '-' + code);
@@ -627,9 +659,21 @@
     } catch(e){ return null; }
   }
 
+  function loadDraft(){
+    try {
+      const raw = localStorage.getItem(NS + '-draft');
+      if (!raw) return null;
+      return deepMerge(DEFAULT_STATE(), JSON.parse(raw));
+    } catch(e){ return null; }
+  }
+
+  function saveSilent(){
+    if (!state) return;
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch(e){}
+  }
+
   function save(){
-    if (!groupCode || !state) return;
-    try { localStorage.setItem(NS + '-' + groupCode, JSON.stringify(state)); } catch(e){}
+    saveSilent();
     flashSaved();
   }
 
@@ -681,6 +725,7 @@
   function hydrate(){
     const s = state;
     $('codeInput').value = s.groupCode || '';
+    $('membersInput').value = s.members || '';
     $('noticeCheck').checked = !!s.notice;
     $('noticeBtn').disabled = !s.notice;
     $('rOpinion').value = s.reaction.opinion;
@@ -731,13 +776,36 @@
       const l = letters[Math.floor(Math.random()*letters.length)];
       $('codeInput').value = l + '-' + n;
     });
+
+    $('codeInput').addEventListener('input', e => {
+      if (state) { state.groupCode = e.target.value; saveSilent(); }
+    });
+    $('membersInput').addEventListener('input', e => {
+      if (state) { state.members = e.target.value; save(); }
+    });
+
     $('startBtn').addEventListener('click', () => {
       const code = ($('codeInput').value || '').trim().toUpperCase().replace(/\s+/g,'');
+      const members = ($('membersInput').value || '').trim();
       if (!code){ $('codeInput').focus(); return; }
+      if (!members){ $('membersInput').focus(); return; }
+
+      if (groupCode && groupCode !== code){
+        try { localStorage.setItem(NS + '-' + groupCode, JSON.stringify(state)); } catch(e){}
+      }
+
+      const existing = loadState(code);
+      if (existing){
+        state = deepMerge(DEFAULT_STATE(), existing);
+      } else {
+        state = deepMerge(DEFAULT_STATE(), state || {});
+      }
       groupCode = code;
       state.groupCode = code;
+      state.members = members;
       localStorage.setItem(NS + '-active', code);
-      save();
+      try { localStorage.removeItem(NS + '-draft'); } catch(e){}
+      hydrate();
       go('s1');
     });
 
@@ -871,13 +939,19 @@
     });
 
     $('restartBtn').addEventListener('click', () => {
-      if (confirm('Go back to the start? Your group is kept, but the cover will be shown.')){
+      if (confirm('Go back to the start? Your answers are kept.')){
         go('s0');
       }
     });
 
     $('backBtn').addEventListener('click', prevScreen);
     $('teacherBtn').addEventListener('click', openTeacher);
+
+    document.querySelectorAll('.pdf-btn').forEach(btn => {
+      btn.addEventListener('click', generatePDF);
+    });
+
+    window.addEventListener('beforeunload', () => { saveSilent(); });
   }
 
   function loadOriginal(autoPlay){
@@ -886,10 +960,18 @@
     wrap.hidden = false;
     if (!wrap.querySelector('video')){
       const v = document.createElement('video');
-      v.src = 'videooriginal.mp4';
+      v.src = 'videocompleto.mp4';
       v.controls = true;
       v.playsInline = true;
       v.preload = 'auto';
+      v.crossOrigin = 'anonymous';
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.src = 'videocompleto.vtt';
+      track.srclang = 'en';
+      track.label = 'English';
+      track.default = true;
+      v.appendChild(track);
       wrap.appendChild(v);
       if (autoPlay) v.play().catch(()=>{});
     }
@@ -1061,6 +1143,137 @@
     });
   }
 
+  /* ---------- Answers PDF ---------- */
+
+  function buildReportHTML(){
+    const s = state;
+    const hypLabels = {madre:'A real mother', ia:'An AI', nose:"Can't tell"};
+    const phrases = [
+      "I'm really glad you were honest.",
+      "Tell me every detail.",
+      "I won't let you skip the good parts."
+    ];
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+    const parts = [];
+
+    parts.push('<h1>Not everything that replies keeps you company</h1>');
+    parts.push('<p style="color:#666;font-size:10pt;margin-bottom:16px">Answers report · ' + esc(dateStr) + '</p>');
+
+    parts.push('<div style="background:#f7e7db;border-radius:10px;padding:14px 18px;margin-bottom:20px">');
+    parts.push('<p style="margin:.2em 0"><b>Group code:</b> ' + esc(groupCode || '—') + '</p>');
+    if (s.members) parts.push('<p style="margin:.2em 0"><b>Members:</b> ' + esc(s.members) + '</p>');
+    parts.push('</div>');
+
+    parts.push('<h2>Session 1 · The scene</h2>');
+
+    parts.push('<h3>Reaction</h3>');
+    parts.push('<p><b>What do you think of the mother\'s reply?</b><br>' + nl2br(s.reaction.opinion) + '</p>');
+    parts.push('<p><b>What feels off to you?</b><br>' + nl2br(s.reaction.chirria) + '</p>');
+    parts.push('<p><b>What would you do in her place?</b><br>' + nl2br(s.reaction.haria) + '</p>');
+
+    parts.push('<h3>Freeze the scene</h3>');
+    parts.push('<p><b>What do you expect her to say now?</b><br>' + nl2br(s.freeze.phrase) + '</p>');
+
+    parts.push('<h3>Analysis</h3>');
+    parts.push('<p><b>Three phrases that sound good</b><br>' + nl2br(s.analysis.suenanBien) + '</p>');
+    parts.push('<p><b>Three things that are missing</b><br>' + nl2br(s.analysis.faltan) + '</p>');
+    parts.push('<p><b>Who do you think is speaking?</b> ' + esc(hypLabels[s.analysis.hypothesis] || '—') + '</p>');
+    parts.push('<p><b>Why? What are the clues?</b><br>' + nl2br(s.analysis.why) + '</p>');
+
+    parts.push('<h3>Reveal</h3>');
+    parts.push('<p><b>What changes when you see the ending?</b><br>' + nl2br(s.reveal.cambio) + '</p>');
+
+    parts.push('<h3>Contrast</h3>');
+    s.contrast.rows.forEach((r, i) => {
+      parts.push('<p style="margin:1em 0 .2em"><b>“' + esc(phrases[i]) + '”</b></p>');
+      parts.push('<p style="margin:.2em 0"><i>Why it isn\'t real care:</i> ' + nl2br(r.porQue) + '</p>');
+      parts.push('<p style="margin:.2em 0"><i>What a caring adult would say:</i> ' + nl2br(r.adulto) + '</p>');
+    });
+
+    parts.push('<h3>Your card</h3>');
+    parts.push('<p><b>A mother wouldn\'t say this because…</b><br>' + nl2br(s.card.noDiria) + '</p>');
+    parts.push('<p><b>An AI would, because…</b><br>' + nl2br(s.card.iaSi) + '</p>');
+    parts.push('<p><b>A sign that you\'re talking to an AI…</b><br>' + nl2br(s.card.senal) + '</p>');
+
+    if (s.session2Unlocked){
+      parts.push('<h2>Session 2 · The poster</h2>');
+      parts.push('<p><b>Zone 1 · Phrase that sounds like care:</b><br>' + nl2br(s.poster.zona1) + '</p>');
+      parts.push('<p><b>Zone 2 · What it reveals:</b><br>' + nl2br(s.poster.zona2) + '</p>');
+      parts.push('<p><b>Slogan:</b> ' + (s.poster.eslogan ? esc(s.poster.eslogan) : '<span style="color:#999">(no answer)</span>') + '</p>');
+      const signs = (s.poster.senales || []).filter(x => x && x.trim());
+      if (signs.length){
+        parts.push('<p><b>Warning signs:</b></p><ul>' + signs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+      } else {
+        parts.push('<p><b>Warning signs:</b> <span style="color:#999">(no answer)</span></p>');
+      }
+      parts.push('<p><b>School support resource:</b> ' + (s.poster.recurso ? esc(s.poster.recurso) : '<span style="color:#999">(no answer)</span>') + '</p>');
+      parts.push('<p><b>Why the poster keeps the punch:</b><br>' + nl2br(s.submission.why) + '</p>');
+      if (s.gallery.vote){
+        parts.push('<p><b>Gallery vote:</b> ' + esc(s.gallery.vote) + '</p>');
+      }
+    }
+
+    const style =
+      'body{font-family:Georgia,"Times New Roman",serif;max-width:780px;margin:36px auto;padding:0 26px;color:#1c1917;line-height:1.55;font-size:11.5pt}' +
+      'h1{font-size:20pt;line-height:1.15;margin:.2em 0 .2em;color:#1c1917}' +
+      'h2{font-size:15pt;border-bottom:2px solid #c05621;padding-bottom:4px;margin-top:1.8em;color:#c05621}' +
+      'h3{font-size:12.5pt;margin-top:1.4em;color:#3d372f;margin-bottom:.3em}' +
+      'p{margin:.4em 0 .7em}' +
+      'ul{margin:.4em 0 .8em;padding-left:22px}' +
+      'li{margin:4px 0}' +
+      'b{color:#1c1917}' +
+      '@media print{' +
+        'body{margin:0;padding:18mm 16mm;font-size:10.5pt}' +
+        'h2{page-break-after:avoid}' +
+        'h3{page-break-after:avoid}' +
+        'p{orphans:2;widows:2}' +
+      '}';
+
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Answers · ' +
+      esc(groupCode || 'group') + '</title><style>' + style + '</style></head><body>' +
+      parts.join('') + '</body></html>';
+  }
+
+  function generatePDF(){
+    const html = buildReportHTML();
+
+    try {
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      iframe.srcdoc = html;
+      iframe.onload = () => {
+        try {
+          iframe.contentWindow.focus();
+          setTimeout(() => {
+            try { iframe.contentWindow.print(); } catch(e){}
+          }, 200);
+        } catch(e){}
+        const cleanup = () => { try { iframe.remove(); } catch(e){} };
+        try {
+          iframe.contentWindow.addEventListener('afterprint', cleanup, {once:true});
+        } catch(e){}
+        setTimeout(cleanup, 60000);
+      };
+      document.body.appendChild(iframe);
+    } catch(e){
+      const win = window.open('', '_blank');
+      if (!win){ alert('Please allow popups to generate the PDF.'); return; }
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 300);
+    }
+  }
+
+  /* ---------- Teacher mode ---------- */
+
   function openTeacher(){
     const code = prompt('Teacher code:');
     if (code !== TEACHER_CODE) return;
@@ -1144,7 +1357,7 @@
     const groups = [];
     for (let i=0;i<localStorage.length;i++){
       const k = localStorage.key(i);
-      if (k && k.startsWith(NS + '-') && k !== NS + '-active'){
+      if (k && k.startsWith(NS + '-') && k !== NS + '-active' && k !== NS + '-draft'){
         groups.push(k.slice(NS.length + 1));
       }
     }
@@ -1190,7 +1403,7 @@
       }
     }
 
-    state = DEFAULT_STATE();
+    state = loadDraft() || DEFAULT_STATE();
     hydrate();
     go('s0');
   }
