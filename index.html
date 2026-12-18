@@ -791,12 +791,10 @@
     let lastTime = 0;
 
     vc.addEventListener('seeking', () => {
-      // Any seek resets the continuous watch counter.
       watchedTime = 0;
     });
 
     vc.addEventListener('seeked', () => {
-      // Resume measuring from the new position.
       lastTime = vc.currentTime;
     });
 
@@ -1291,4 +1289,72 @@
           '<label>Build class gallery</label>' +
           '<p class="hint">Paste one or more poster codes (one per line) and they will all be rendered. Each code carries the names of its group.</p>' +
           '<textarea id="tCodes" rows="4" style="font-family:monospace;font-size:.75rem"></textarea>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render
+          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render</button></div>' +
+          '<div id="tOut"></div>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button class="btn" id="tClose">Close</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    modal.querySelector('#tClose').addEventListener('click', () => modal.remove());
+    modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+
+    modal.querySelector('#tRender').addEventListener('click', () => {
+      const out = modal.querySelector('#tOut');
+      const raw = modal.querySelector('#tCodes').value;
+      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const items = lines.map(decodePoster).filter(Boolean);
+      if (!items.length){ out.innerHTML = '<p class="hint">No valid codes.</p>'; return; }
+      out.innerHTML = items.map((item, i) => {
+        const p = item.p || {};
+        const signs = (p.senales || []).filter(s => s && s.trim());
+        const label = item.m || ('Poster ' + (i+1));
+        return '<div class="gallery-item">' +
+          '<div class="gallery-meta">' + esc(label) + '</div>' +
+          '<div class="poster-card">' +
+            '<p class="poster-eyebrow">Two-layer poster</p>' +
+            '<h3 class="poster-eslogan">' + esc(p.eslogan || '') + '</h3>' +
+            '<div class="poster-bubble">' + esc(p.zona1 || '') + '</div>' +
+            '<button class="flap-btn" data-flap>Lift the flap</button>' +
+            '<div class="poster-flap" data-flapcontent hidden>' +
+              '<p class="flap-label">What it reveals</p>' +
+              '<p class="flap-text">' + esc(p.zona2 || '') + '</p>' +
+              (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
+              '<p class="flap-recurso">' + esc(p.recurso || '') + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      out.querySelectorAll('[data-flap]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.parentElement.querySelector('[data-flapcontent]');
+          if (c){ c.hidden = false; btn.hidden = true; }
+        });
+      });
+    });
+  }
+
+  function init(){
+    bind();
+
+    const saved = loadState();
+    if (saved){
+      state = saved;
+      hydrate();
+      go(state.screen || 's0');
+      return;
+    }
+
+    state = DEFAULT_STATE();
+    hydrate();
+    go('s0');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+
+})();
+</script>
+</body>
+</html>
