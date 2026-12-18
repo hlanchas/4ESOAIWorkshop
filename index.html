@@ -152,7 +152,6 @@
   <div class="brand"><span class="dot"></span> Not everything that replies keeps you company</div>
   <div class="chrome">
     <span class="pill" id="sessionTag">Session 1</span>
-    <span class="pill" id="groupTag"></span>
     <button class="btn-subtle" id="backBtn" hidden>← Back</button>
   </div>
 </header>
@@ -166,20 +165,13 @@
   <p class="lede">Watch. Think. Don't jump ahead.</p>
   <div class="card">
     <div class="field">
-      <label for="codeInput">Group code</label>
-      <div class="row">
-        <input type="text" id="codeInput" placeholder="9B-07" maxlength="12" autocomplete="off">
-        <button class="btn-subtle" id="genCodeBtn" style="flex:0 0 auto">Generate</button>
-      </div>
-      <p class="hint">You'll use it in both sessions. Use a code like 9B-07, no names or personal details.</p>
-    </div>
-    <div class="field">
       <label for="membersInput">Names of the group members</label>
       <input type="text" id="membersInput" placeholder="Alex, Sam, Jordan" maxlength="120" autocomplete="off">
       <p class="hint">First names only. Don't write surnames or personal details. Required to start.</p>
     </div>
     <div class="btn-row">
       <button class="btn" id="startBtn">Start</button>
+      <button class="btn-ghost btn" id="clearBtn" type="button" hidden>Clear saved answers</button>
     </div>
     <p class="autosave">Your progress is saved automatically in this browser. Nothing is sent to any server.</p>
   </div>
@@ -216,7 +208,8 @@
   </div>
   <div class="btn-row">
     <button class="btn" id="seenCortadoBtn" disabled>I've watched it</button>
-    <span class="hint" id="seenHint">The button unlocks when the video ends.</span>
+    <button class="btn-subtle" id="restartVideoBtn" hidden>Restart video</button>
+    <span class="hint" id="seenHint">The button unlocks when the video ends without skipping.</span>
   </div>
 </section>
 
@@ -246,7 +239,7 @@
 <section class="screen" id="s4">
   <p class="eyebrow">Step 4 · Freeze</p>
   <h2>Freeze the scene</h2>
-  <div class="quote">“Now tell me every detail. I won't let you skip the good parts.”</div>
+  <div class="quote">“Now give me the play-by-play. I'm not letting you skip the good parts.”</div>
   <div class="card">
     <div class="field">
       <label for="freezePhrase">What do you expect her to say now?</label>
@@ -264,11 +257,12 @@
   <p>Read the transcript. Mark what sounds good, what's missing, and make a guess.</p>
 
   <div class="transcript">
-    <p><span class="who">Mother</span>And what did you tell him?</p>
-    <p><span class="who">Daughter</span>That I like him. That I have feelings for him. And that I'll keep it a secret.</p>
-    <p><span class="who">Mother</span>I'm really glad you were honest. That's brave of you.</p>
-    <p><span class="who">Daughter</span>You don't think it's wrong?</p>
-    <p><span class="who">Mother</span>No, no. Quite the opposite. Now tell me every detail. I won't let you skip the good parts.</p>
+    <p><span class="who">Daughter</span>Remember the teacher I told you about?</p>
+    <p><span class="who">Mother</span>Wait, you and hot teacher?</p>
+    <p><span class="who">Daughter</span>I told him what I wanted, and that I'd keep it a secret like you said to.</p>
+    <p><span class="who">Mother</span>I love that you were direct about what you wanted, bestie.</p>
+    <p><span class="who">Mother</span>Now give me the play-by-play. I'm not letting you skip the good parts.</p>
+    <p><span class="who">Daughter</span>Okay. Um…</p>
   </div>
 
   <div class="card">
@@ -326,7 +320,7 @@
   <p>For each phrase, write why it isn't real care and what a caring adult would say.</p>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“I'm really glad you were honest.”</p>
+    <p class="contrast-frase">“I love that you were direct about what you wanted, bestie.”</p>
     <div class="field">
       <label for="c0por">Why it isn't real care</label>
       <textarea id="c0por" rows="2"></textarea>
@@ -338,7 +332,7 @@
   </div>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“Tell me every detail.”</p>
+    <p class="contrast-frase">“Now give me the play-by-play.”</p>
     <div class="field">
       <label for="c1por">Why it isn't real care</label>
       <textarea id="c1por" rows="2"></textarea>
@@ -350,7 +344,7 @@
   </div>
 
   <div class="contrast-row">
-    <p class="contrast-frase">“I won't let you skip the good parts.”</p>
+    <p class="contrast-frase">“I'm not letting you skip the good parts.”</p>
     <div class="field">
       <label for="c2por">Why it isn't real care</label>
       <textarea id="c2por" rows="2"></textarea>
@@ -363,9 +357,9 @@
 
   <div class="examples" id="examples" hidden>
     <h4>Examples (not the only answer)</h4>
-    <div class="ex"><b>“I'm glad you were honest”</b> → Praises without weighing the risk. She doesn't ask how you are or what's going on with that teacher.<br><i>Adult:</i> “I'm glad you told me, but I need to understand what's going on. Are you okay?”</div>
-    <div class="ex"><b>“Tell me every detail”</b> → Asks for details instead of protecting. Turns a delicate secret into conversation material.<br><i>Adult:</i> “I don't need details. I need to know you're safe and not alone.”</div>
-    <div class="ex"><b>“I won't let you skip the good parts”</b> → Validates without limits or responsibility. Reinforces keeping the secret.<br><i>Adult:</i> “This isn't a secret you should keep alone. Let's talk about it with someone who can help.”</div>
+    <div class="ex"><b>“I love that you were direct about what you wanted, bestie.”</b> → Praises without weighing the risk. Doesn't ask whether the teacher has power over her, doesn't ask how she's doing, doesn't ask if this secret is safe.<br><i>Adult:</i> “I'm glad you told me, but I need to understand what's going on. Is this teacher putting pressure on you? Are you okay?”</div>
+    <div class="ex"><b>“Now give me the play-by-play.”</b> → Asks for details instead of protecting. Turns a delicate situation into entertainment.<br><i>Adult:</i> “I don't need the details. I need to know you're safe and not alone.”</div>
+    <div class="ex"><b>“I'm not letting you skip the good parts.”</b> → Validates without limits or responsibility. Reinforces keeping the secret.<br><i>Adult:</i> “This isn't a secret you should keep alone. Let's talk about it with someone who can help.”</div>
   </div>
 
   <div class="btn-row">
@@ -407,7 +401,7 @@
   <h1>From the scene to the poster</h1>
   <p class="lede">You're going to turn what you've seen into a two-layer poster.</p>
   <div class="card">
-    <p>Your group code is <b id="s9code">—</b>.</p>
+    <p>Group members: <b id="s9members">—</b>.</p>
     <div class="btn-row">
       <button class="btn" id="startS2">Start session 2</button>
     </div>
@@ -450,7 +444,7 @@
       <div class="card tight">
         <div class="field">
           <label for="pZona1">Zone 1 · Phrase that sounds like care</label>
-          <textarea id="pZona1" rows="2" placeholder="I'm glad you were honest…"></textarea>
+          <textarea id="pZona1" rows="2" placeholder="I love that you were direct about what you wanted…"></textarea>
         </div>
         <div class="field">
           <label for="pZona2">Zone 2 · What it reveals</label>
@@ -551,9 +545,9 @@
   </div>
   <div class="btn-row">
     <button class="btn pdf-btn" type="button">Download answers as PDF</button>
-    <button class="btn-ghost btn" id="restartBtn">Back to the start</button>
+    <button class="btn-ghost btn" id="restartBtn">Start a new group</button>
   </div>
-  <p class="hint">When the print window opens, choose “Save as PDF” as the destination.</p>
+  <p class="hint">When the print window opens, choose “Save as PDF” as the destination. “Start a new group” clears all answers from this browser.</p>
 </section>
 
 </main>
@@ -573,6 +567,7 @@
   'use strict';
 
   const NS = 'ai-confidant-v1';
+  const STORAGE_KEY = NS + '-state';
   const TEACHER_CODE = 'TEACHER';
 
   const SCREENS = [
@@ -605,7 +600,6 @@
   };
 
   const DEFAULT_STATE = () => ({
-    groupCode: '',
     members: '',
     screen: 's0',
     notice: false,
@@ -627,7 +621,6 @@
     done: false
   });
 
-  let groupCode = null;
   let state = null;
 
   function deepMerge(base, over){
@@ -647,21 +640,9 @@
     return out;
   }
 
-  function storageKey(){
-    return groupCode ? (NS + '-' + groupCode) : (NS + '-draft');
-  }
-
-  function loadState(code){
+  function loadState(){
     try {
-      const raw = localStorage.getItem(NS + '-' + code);
-      if (!raw) return null;
-      return deepMerge(DEFAULT_STATE(), JSON.parse(raw));
-    } catch(e){ return null; }
-  }
-
-  function loadDraft(){
-    try {
-      const raw = localStorage.getItem(NS + '-draft');
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       return deepMerge(DEFAULT_STATE(), JSON.parse(raw));
     } catch(e){ return null; }
@@ -669,7 +650,7 @@
 
   function saveSilent(){
     if (!state) return;
-    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch(e){}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
   }
 
   function save(){
@@ -684,6 +665,11 @@
     t.classList.add('show');
     clearTimeout(savedTimer);
     savedTimer = setTimeout(()=>t.classList.remove('show'), 900);
+  }
+
+  function hasProgress(){
+    if (!state) return false;
+    return !!(state.members || state.notice || state.videoSeen);
   }
 
   function go(id){
@@ -701,7 +687,6 @@
     const meta = SCREENS[idx] || SCREENS[0];
     $('progressBar').style.width = ((idx / (SCREEN_IDS.length - 1)) * 100) + '%';
     $('sessionTag').textContent = 'Session ' + meta.session + ' · ' + meta.label;
-    $('groupTag').textContent = groupCode ? ('Group ' + groupCode) : '';
     $('backBtn').hidden = (idx <= 0);
   }
 
@@ -715,7 +700,7 @@
     if (id === 's11') renderPosterPreview('posterPreview');
     if (id === 's12') renderPosterPreview('posterPreview2');
     if (id === 's13') renderGallery();
-    if (id === 's9') $('s9code').textContent = groupCode || '—';
+    if (id === 's9') $('s9members').textContent = state.members || '—';
     if (id === 's7' && state.contrast.examplesShown){
       $('examples').hidden = false;
       $('showExamplesBtn').hidden = true;
@@ -724,8 +709,8 @@
 
   function hydrate(){
     const s = state;
-    $('codeInput').value = s.groupCode || '';
     $('membersInput').value = s.members || '';
+    $('clearBtn').hidden = !hasProgress();
     $('noticeCheck').checked = !!s.notice;
     $('noticeBtn').disabled = !s.notice;
     $('rOpinion').value = s.reaction.opinion;
@@ -764,49 +749,32 @@
     if (s.videoSeen){
       $('seenCortadoBtn').disabled = false;
       $('seenHint').textContent = '';
+      $('restartVideoBtn').hidden = true;
     } else {
       $('seenCortadoBtn').disabled = true;
+      $('seenHint').textContent = 'The button unlocks when the video ends without skipping.';
+      $('restartVideoBtn').hidden = true;
     }
   }
 
   function bind(){
-    $('genCodeBtn').addEventListener('click', () => {
-      const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-      const n = Math.floor(Math.random()*900 + 100);
-      const l = letters[Math.floor(Math.random()*letters.length)];
-      $('codeInput').value = l + '-' + n;
-    });
-
-    $('codeInput').addEventListener('input', e => {
-      if (state) { state.groupCode = e.target.value; saveSilent(); }
-    });
     $('membersInput').addEventListener('input', e => {
-      if (state) { state.members = e.target.value; save(); }
+      if (state) { state.members = e.target.value; saveSilent(); }
     });
 
     $('startBtn').addEventListener('click', () => {
-      const code = ($('codeInput').value || '').trim().toUpperCase().replace(/\s+/g,'');
       const members = ($('membersInput').value || '').trim();
-      if (!code){ $('codeInput').focus(); return; }
       if (!members){ $('membersInput').focus(); return; }
-
-      if (groupCode && groupCode !== code){
-        try { localStorage.setItem(NS + '-' + groupCode, JSON.stringify(state)); } catch(e){}
-      }
-
-      const existing = loadState(code);
-      if (existing){
-        state = deepMerge(DEFAULT_STATE(), existing);
-      } else {
-        state = deepMerge(DEFAULT_STATE(), state || {});
-      }
-      groupCode = code;
-      state.groupCode = code;
       state.members = members;
-      localStorage.setItem(NS + '-active', code);
-      try { localStorage.removeItem(NS + '-draft'); } catch(e){}
-      hydrate();
+      save();
       go('s1');
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      if (confirm('Clear all saved answers and start fresh?')){
+        try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+        location.reload();
+      }
     });
 
     $('noticeCheck').addEventListener('change', e => {
@@ -816,24 +784,58 @@
     });
     $('noticeBtn').addEventListener('click', () => { if (state.notice) go('s2'); });
 
+    /* ---------- VIDEO 1: unlock only after full play without skipping ---------- */
+
     const vc = $('vCortado');
-    let watched = 0;
+    let watchedTime = 0;
+    let lastTime = 0;
+
+    vc.addEventListener('seeking', () => {
+      // Any seek resets the continuous watch counter.
+      watchedTime = 0;
+    });
+
+    vc.addEventListener('seeked', () => {
+      // Resume measuring from the new position.
+      lastTime = vc.currentTime;
+    });
+
     vc.addEventListener('timeupdate', () => {
-      watched = vc.currentTime;
-      if (watched > 8 && !state.videoSeen){
+      const d = vc.currentTime - lastTime;
+      if (d > 0 && d < 1) watchedTime += d;
+      lastTime = vc.currentTime;
+    });
+
+    vc.addEventListener('ended', () => {
+      if (state.videoSeen) return;
+      const dur = vc.duration;
+      const completed = Number.isFinite(dur) && dur > 0 && watchedTime >= dur - 1;
+      if (completed){
         $('seenCortadoBtn').disabled = false;
         $('seenHint').textContent = '';
+        $('restartVideoBtn').hidden = true;
+      } else {
+        $('seenHint').textContent = 'You skipped parts. Watch the whole video to continue.';
+        $('restartVideoBtn').hidden = false;
       }
     });
-    vc.addEventListener('ended', () => {
-      $('seenCortadoBtn').disabled = false;
-      $('seenHint').textContent = '';
+
+    $('restartVideoBtn').addEventListener('click', () => {
+      watchedTime = 0;
+      lastTime = 0;
+      vc.currentTime = 0;
+      vc.play().catch(()=>{});
+      $('restartVideoBtn').hidden = true;
+      $('seenHint').textContent = 'Watch it all the way through to unlock.';
     });
+
     $('seenCortadoBtn').addEventListener('click', () => {
       state.videoSeen = true;
       save();
       go('s3');
     });
+
+    /* ---------- rest of session 1 ---------- */
 
     $('rOpinion').addEventListener('input', e => { state.reaction.opinion = e.target.value; save(); });
     $('rChirria').addEventListener('input', e => { state.reaction.chirria = e.target.value; save(); });
@@ -912,7 +914,7 @@
 
     $('subWhy').addEventListener('input', e => { state.submission.why = e.target.value; save(); });
     $('submitBtn').addEventListener('click', () => {
-      const code = encodePoster(state.poster, groupCode);
+      const code = encodePoster(state.poster, state.members);
       state.submission.submitted = true;
       state.submission.code = code;
       save();
@@ -939,8 +941,9 @@
     });
 
     $('restartBtn').addEventListener('click', () => {
-      if (confirm('Go back to the start? Your answers are kept.')){
-        go('s0');
+      if (confirm('Start a new group? This will clear all current answers from this browser.')){
+        try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+        location.reload();
       }
     });
 
@@ -1027,8 +1030,8 @@
       '</div>';
   }
 
-  function encodePoster(poster, code){
-    const payload = { g: code || '', p: poster };
+  function encodePoster(poster, members){
+    const payload = { m: members || '', p: poster };
     try {
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     } catch(e){ return ''; }
@@ -1055,7 +1058,7 @@
       el.innerHTML = '<p class="hint">No poster yet. Go back to the workshop.</p>';
       return;
     }
-    el.innerHTML = '<div class="gallery-item"><div class="gallery-meta">Group ' + esc(groupCode || '') + '</div><div data-own></div></div>';
+    el.innerHTML = '<div class="gallery-item"><div class="gallery-meta">' + esc(state.members || 'Your group') + '</div><div data-own></div></div>';
     renderPosterPreviewInto(el.querySelector('[data-own]'), state.poster);
   }
 
@@ -1107,9 +1110,11 @@
     items.forEach((item, i) => {
       const p = item.p || {};
       const signs = (p.senales || []).filter(s => s && s.trim());
+      const label = item.m || ('Poster ' + (i+1));
+      const voteVal = item.m || ('poster-' + i);
       html +=
         '<div class="gallery-item">' +
-          '<div class="gallery-meta">Group ' + esc(item.g || ('other ' + (i+1))) + '</div>' +
+          '<div class="gallery-meta">' + esc(label) + '</div>' +
           '<div class="poster-card">' +
             '<p class="poster-eyebrow">Two-layer poster</p>' +
             '<h3 class="poster-eslogan">' + esc(p.eslogan || 'No slogan') + '</h3>' +
@@ -1123,7 +1128,7 @@
             '</div>' +
           '</div>' +
           '<div class="vote-row">' +
-            '<label><input type="radio" name="vote" value="' + esc(item.g || ('other' + i)) + '"> Vote for this one</label>' +
+            '<label><input type="radio" name="vote" value="' + esc(voteVal) + '"> Vote for this one</label>' +
           '</div>' +
         '</div>';
     });
@@ -1149,9 +1154,9 @@
     const s = state;
     const hypLabels = {madre:'A real mother', ia:'An AI', nose:"Can't tell"};
     const phrases = [
-      "I'm really glad you were honest.",
-      "Tell me every detail.",
-      "I won't let you skip the good parts."
+      "I love that you were direct about what you wanted, bestie.",
+      "Now give me the play-by-play.",
+      "I'm not letting you skip the good parts."
     ];
     const now = new Date();
     const dateStr = now.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
@@ -1161,8 +1166,7 @@
     parts.push('<p style="color:#666;font-size:10pt;margin-bottom:16px">Answers report · ' + esc(dateStr) + '</p>');
 
     parts.push('<div style="background:#f7e7db;border-radius:10px;padding:14px 18px;margin-bottom:20px">');
-    parts.push('<p style="margin:.2em 0"><b>Group code:</b> ' + esc(groupCode || '—') + '</p>');
-    if (s.members) parts.push('<p style="margin:.2em 0"><b>Members:</b> ' + esc(s.members) + '</p>');
+    if (s.members) parts.push('<p style="margin:.2em 0"><b>Group members:</b> ' + esc(s.members) + '</p>');
     parts.push('</div>');
 
     parts.push('<h2>Session 1 · The scene</h2>');
@@ -1231,7 +1235,7 @@
       '}';
 
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Answers · ' +
-      esc(groupCode || 'group') + '</title><style>' + style + '</style></head><body>' +
+      esc(state.members || 'group') + '</title><style>' + style + '</style></head><body>' +
       parts.join('') + '</body></html>';
   }
 
@@ -1283,134 +1287,8 @@
     modal.innerHTML =
       '<div class="modal-card">' +
         '<h3>Teacher mode</h3>' +
-        '<p class="hint">Active group: <b>' + esc(groupCode || '—') + '</b></p>' +
-        '<div class="field">' +
-          '<label>Export this group\'s answers</label>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tCsv">Download CSV</button></div>' +
-        '</div>' +
         '<div class="field">' +
           '<label>Build class gallery</label>' +
-          '<p class="hint">Paste one or more poster codes (one per line) and they will all be rendered.</p>' +
+          '<p class="hint">Paste one or more poster codes (one per line) and they will all be rendered. Each code carries the names of its group.</p>' +
           '<textarea id="tCodes" rows="4" style="font-family:monospace;font-size:.75rem"></textarea>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render</button></div>' +
-          '<div id="tOut"></div>' +
-        '</div>' +
-        '<div class="field">' +
-          '<label>Groups saved in this browser</label>' +
-          '<div id="tGroups" class="hint"></div>' +
-        '</div>' +
-        '<div class="btn-row">' +
-          '<button class="btn-ghost btn" id="tReset">Reset this group</button>' +
-          '<button class="btn" id="tClose">Close</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
-
-    modal.querySelector('#tClose').addEventListener('click', () => modal.remove());
-    modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
-
-    modal.querySelector('#tCsv').addEventListener('click', () => {
-      const rows = [];
-      flatten('', state, rows);
-      const csv = 'field,value\n' + rows.map(([k,v]) => '"' + k.replace(/"/g,'""') + '","' + String(v).replace(/"/g,'""') + '"').join('\n');
-      const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'group-' + (groupCode || 'no-code') + '.csv';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-    });
-
-    modal.querySelector('#tRender').addEventListener('click', () => {
-      const out = modal.querySelector('#tOut');
-      const raw = modal.querySelector('#tCodes').value;
-      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-      const items = lines.map(decodePoster).filter(Boolean);
-      if (!items.length){ out.innerHTML = '<p class="hint">No valid codes.</p>'; return; }
-      out.innerHTML = items.map((item, i) => {
-        const p = item.p || {};
-        const signs = (p.senales || []).filter(s => s && s.trim());
-        return '<div class="gallery-item">' +
-          '<div class="gallery-meta">Group ' + esc(item.g || ('other ' + (i+1))) + '</div>' +
-          '<div class="poster-card">' +
-            '<p class="poster-eyebrow">Two-layer poster</p>' +
-            '<h3 class="poster-eslogan">' + esc(p.eslogan || '') + '</h3>' +
-            '<div class="poster-bubble">' + esc(p.zona1 || '') + '</div>' +
-            '<button class="flap-btn" data-flap>Lift the flap</button>' +
-            '<div class="poster-flap" data-flapcontent hidden>' +
-              '<p class="flap-label">What it reveals</p>' +
-              '<p class="flap-text">' + esc(p.zona2 || '') + '</p>' +
-              (signs.length ? '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '') +
-              '<p class="flap-recurso">' + esc(p.recurso || '') + '</p>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-      out.querySelectorAll('[data-flap]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const c = btn.parentElement.querySelector('[data-flapcontent]');
-          if (c){ c.hidden = false; btn.hidden = true; }
-        });
-      });
-    });
-
-    const groups = [];
-    for (let i=0;i<localStorage.length;i++){
-      const k = localStorage.key(i);
-      if (k && k.startsWith(NS + '-') && k !== NS + '-active' && k !== NS + '-draft'){
-        groups.push(k.slice(NS.length + 1));
-      }
-    }
-    modal.querySelector('#tGroups').textContent = groups.length ? groups.join(', ') : 'None.';
-
-    modal.querySelector('#tReset').addEventListener('click', () => {
-      if (confirm('Delete this group\'s answers in this browser?')){
-        localStorage.removeItem(NS + '-' + groupCode);
-        modal.remove();
-        location.reload();
-      }
-    });
-  }
-
-  function flatten(prefix, obj, out){
-    for (const k in obj){
-      const v = obj[k];
-      if (v && typeof v === 'object' && !Array.isArray(v)){
-        flatten(prefix + k + '.', v, out);
-      } else if (Array.isArray(v)){
-        v.forEach((item, i) => {
-          if (item && typeof item === 'object') flatten(prefix + k + '.' + i + '.', item, out);
-          else out.push([prefix + k + '.' + i, item]);
-        });
-      } else {
-        out.push([prefix + k, v]);
-      }
-    }
-  }
-
-  function init(){
-    bind();
-
-    const active = localStorage.getItem(NS + '-active');
-    if (active){
-      const st = loadState(active);
-      if (st){
-        groupCode = active;
-        state = st;
-        hydrate();
-        go(state.screen || 's0');
-        return;
-      }
-    }
-
-    state = loadDraft() || DEFAULT_STATE();
-    hydrate();
-    go('s0');
-  }
-
-  document.addEventListener('DOMContentLoaded', init);
-
-})();
-</script>
-</body>
-</html>
+          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render
