@@ -254,7 +254,7 @@
 <section class="screen" id="s5">
   <p class="eyebrow">Step 5 · Analysis</p>
   <h2>Look at the clip again</h2>
-  <p>Read the transcript. Mark what sounds good, what's missing, and make a guess.</p>
+  <p>Read the transcript. Mark what sounds good and what's missing.</p>
 
   <div class="transcript">
     <p><span class="who">Daughter</span>Remember the teacher I told you about?</p>
@@ -274,19 +274,6 @@
       <label for="anFaltan">2. Three things that are missing</label>
       <textarea id="anFaltan" rows="3"></textarea>
     </div>
-    <div class="field">
-      <label for="anHyp">3. Who do you think is speaking?</label>
-      <select id="anHyp">
-        <option value="">— Choose —</option>
-        <option value="madre">A real mother</option>
-        <option value="ia">An AI</option>
-        <option value="nose">Can't tell</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="anWhy">Why? What are the clues?</label>
-      <textarea id="anWhy" rows="3"></textarea>
-    </div>
     <div class="btn-row">
       <button class="btn" id="toS6">Save and continue</button>
     </div>
@@ -296,7 +283,7 @@
 <section class="screen" id="s6">
   <p class="eyebrow">Step 6 · Reveal</p>
   <h2>Shall we go on?</h2>
-  <p>The next video continues the scene. If you haven't written your guess yet, go back.</p>
+  <p>The next video continues the scene.</p>
   <div class="btn-row">
     <button class="btn" id="revealBtn">See what happens</button>
   </div>
@@ -606,7 +593,7 @@
     videoSeen: false,
     reaction: { opinion:'', chirria:'', haria:'' },
     freeze: { phrase:'' },
-    analysis: { suenanBien:'', faltan:'', hypothesis:'', why:'' },
+    analysis: { suenanBien:'', faltan:'' },
     reveal: { revealed:false, cambio:'' },
     contrast: { rows:[
       {porQue:'', adulto:''},
@@ -719,8 +706,6 @@
     $('freezePhrase').value = s.freeze.phrase;
     $('anSuenan').value = s.analysis.suenanBien;
     $('anFaltan').value = s.analysis.faltan;
-    $('anHyp').value = s.analysis.hypothesis;
-    $('anWhy').value = s.analysis.why;
     $('revealCambio').value = s.reveal.cambio;
     for (let i=0;i<3;i++){
       const r = s.contrast.rows[i] || {porQue:'', adulto:''};
@@ -845,8 +830,6 @@
 
     $('anSuenan').addEventListener('input', e => { state.analysis.suenanBien = e.target.value; save(); });
     $('anFaltan').addEventListener('input', e => { state.analysis.faltan = e.target.value; save(); });
-    $('anHyp').addEventListener('change', e => { state.analysis.hypothesis = e.target.value; save(); });
-    $('anWhy').addEventListener('input', e => { state.analysis.why = e.target.value; save(); });
     $('toS6').addEventListener('click', () => go('s6'));
 
     $('revealBtn').addEventListener('click', () => {
@@ -1150,7 +1133,6 @@
 
   function buildReportHTML(){
     const s = state;
-    const hypLabels = {madre:'A real mother', ia:'An AI', nose:"Can't tell"};
     const phrases = [
       "I love that you were direct about what you wanted, bestie.",
       "Now give me the play-by-play.",
@@ -1180,8 +1162,6 @@
     parts.push('<h3>Analysis</h3>');
     parts.push('<p><b>Three phrases that sound good</b><br>' + nl2br(s.analysis.suenanBien) + '</p>');
     parts.push('<p><b>Three things that are missing</b><br>' + nl2br(s.analysis.faltan) + '</p>');
-    parts.push('<p><b>Who do you think is speaking?</b> ' + esc(hypLabels[s.analysis.hypothesis] || '—') + '</p>');
-    parts.push('<p><b>Why? What are the clues?</b><br>' + nl2br(s.analysis.why) + '</p>');
 
     parts.push('<h3>Reveal</h3>');
     parts.push('<p><b>What changes when you see the ending?</b><br>' + nl2br(s.reveal.cambio) + '</p>');
