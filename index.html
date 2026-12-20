@@ -41,7 +41,6 @@
   p{margin:.5em 0}
   .lede{font-size:1.08rem;color:#3d372f}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin:18px 0}
-  .card.tight{padding:16px}
   .field{margin:14px 0}
   label{display:block;font-size:.86rem;font-weight:600;color:#3d372f;margin-bottom:6px}
   input[type=text],input[type=url],textarea,select{
@@ -51,8 +50,6 @@
   textarea{resize:vertical;min-height:64px}
   input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
   .hint{font-size:.82rem;color:var(--muted);margin-top:6px}
-  .row{display:flex;gap:12px;flex-wrap:wrap}
-  .row > *{flex:1 1 200px}
   .btn{
     appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;
     font:inherit;font-weight:600;padding:11px 18px;border-radius:10px;cursor:pointer;
@@ -89,46 +86,19 @@
   .examples{background:var(--ok-soft);border:1px solid #cfe0b8;border-radius:12px;padding:14px 16px;margin-top:12px;font-size:.93rem}
   .examples .ex{margin:10px 0}
   .examples .ex b{color:var(--ok)}
-  .poster-card{
-    background:linear-gradient(180deg,#fff, #fdfaf6);border:1px solid var(--line);
-    border-radius:16px;padding:26px;box-shadow:var(--shadow);position:relative;
-  }
-  .poster-eyebrow{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
-  .poster-eslogan{font-family:var(--serif);font-size:1.7rem;line-height:1.15;margin:.3em 0 .6em}
-  .poster-bubble{
-    background:var(--accent-soft);border-radius:16px 16px 16px 4px;padding:14px 18px;
-    font-family:var(--serif);font-size:1.08rem;margin:10px 0 16px;
-  }
-  .flap-btn{
-    appearance:none;border:1px dashed var(--accent);background:#fff;color:var(--accent);
-    font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;
-  }
-  .poster-flap{
-    margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;animation:fade .3s ease;
-  }
-  .flap-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
-  .flap-text{font-family:var(--serif);font-size:1.1rem;margin:0 0 12px}
-  .flap-signals{margin:0 0 12px;padding-left:18px}
-  .flap-signals li{margin:4px 0;font-size:.93rem}
-  .flap-recurso{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
   .canva-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .canva-frame{
     width:100%;height:420px;border:1px solid var(--line);border-radius:12px;
     background:#fff;margin:10px 0 16px;
   }
-  .gallery-item{margin:18px 0}
-  .gallery-meta{font-size:.8rem;color:var(--muted);margin-bottom:6px}
-  .vote-row{display:flex;gap:8px;align-items:center;margin-top:10px}
-  .vote-row label{display:inline-flex;align-items:center;gap:6px;font-weight:500;margin:0;cursor:pointer}
+  .url-box{
+    background:var(--accent-soft);border:1px solid #f0d8c4;border-radius:12px;
+    padding:12px 16px;word-break:break-all;font-size:.92rem;
+  }
   .saved{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#fff;font-size:.78rem;
     padding:7px 12px;border-radius:999px;opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:50}
   .saved.show{opacity:.92}
-  .modal{position:fixed;inset:0;background:rgba(28,25,23,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
-  .modal-card{background:#fff;border-radius:var(--radius);max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:22px;box-shadow:var(--shadow)}
-  .modal-card h3{margin-top:0}
   .footer-links{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
-  .footer-links button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-  .footer-links button:hover{color:var(--accent)}
   .safeguard{background:#fff8f1;border:1px solid #f0d8c4;border-radius:12px;padding:14px 16px;font-size:.9rem;margin-top:20px}
   .safeguard b{color:var(--accent)}
   .autosave{font-size:.78rem;color:var(--muted);margin-top:8px}
@@ -136,7 +106,7 @@
 
   @media print{
     body{background:#fff}
-    header,footer,main,.bar,.saved,.modal{display:none !important}
+    header,footer,main,.bar,.saved{display:none !important}
     #printArea{display:block}
   }
 </style>
@@ -419,9 +389,9 @@
 </section>
 
 <section class="screen" id="s10">
-  <p class="eyebrow">The poster · Link & notes</p>
-  <h2>Paste your Canva link and record the key lines</h2>
-  <p>These fields feed the gallery card, the class exhibition and your PDF report.</p>
+  <p class="eyebrow">The poster · Link</p>
+  <h2>Paste your Canva link</h2>
+  <p>Paste the link to your Canva poster. You'll be able to open it and check it before finishing.</p>
 
   <div class="card">
     <div class="field">
@@ -432,7 +402,7 @@
     <div class="field">
       <label for="pCanvaEmbed">Optional: Canva embed link</label>
       <input type="url" id="pCanvaEmbed" placeholder="https://www.canva.com/design/.../view?embed" autocomplete="off">
-      <p class="hint">If you paste the normal view link above, the gallery will try to build an embed automatically. You can also paste the exact embed link from Canva (Share → More → Embed).</p>
+      <p class="hint">You can also paste the exact embed link from Canva (Share → More → Embed) if you want to preview it here.</p>
     </div>
 
     <div class="canva-bar">
@@ -440,114 +410,36 @@
       <button class="btn-subtle" id="testEmbedBtn" type="button">Preview embed</button>
     </div>
     <div id="embedPreview"></div>
-  </div>
-
-  <div class="card">
-    <h3>What your poster says (for the gallery card)</h3>
-    <div class="field">
-      <label for="pZona1">Zone 1 · Phrase that sounds like care</label>
-      <textarea id="pZona1" rows="2" placeholder="I love that you were direct about what you wanted…"></textarea>
-    </div>
-    <div class="field">
-      <label for="pZona2">Zone 2 · What it reveals</label>
-      <textarea id="pZona2" rows="2" placeholder="This isn't a secret you should keep alone."></textarea>
-    </div>
-    <div class="field">
-      <label for="pEslogan">Slogan</label>
-      <input type="text" id="pEslogan" placeholder="Sounds like care. Isn't care.">
-    </div>
-    <div class="field">
-      <label for="pSen1">Warning sign 1</label>
-      <input type="text" id="pSen1" placeholder="Praises without weighing the risk">
-    </div>
-    <div class="field">
-      <label for="pSen2">Warning sign 2</label>
-      <input type="text" id="pSen2" placeholder="Asks for details instead of protecting">
-    </div>
-    <div class="field">
-      <label for="pSen3">Warning sign 3</label>
-      <input type="text" id="pSen3" placeholder="Doesn't refer you to anyone">
-    </div>
-    <div class="field">
-      <label for="pRecurso">School support resource</label>
-      <input type="text" id="pRecurso" placeholder="Counselling office · Room 2">
-    </div>
-    <div class="field">
-      <label for="subWhy">Explain in 3 lines why your poster keeps the punch of the video</label>
-      <textarea id="subWhy" rows="3"></textarea>
-    </div>
-
-    <div id="posterPreview"></div>
 
     <div class="btn-row">
-      <button class="btn" id="toS11">Save and generate gallery code</button>
+      <button class="btn" id="toFinish">Finish</button>
       <button class="btn-ghost btn" id="toS9Back">Back to brief</button>
     </div>
   </div>
 </section>
 
 <section class="screen" id="s11">
-  <p class="eyebrow">Submission</p>
-  <h2>Your poster code</h2>
-  <p>This code packs your group name, your Canva link and the two-layer summary. Share it with your teacher or paste it into the class gallery.</p>
-
-  <div class="card">
-    <div id="posterPreview2"></div>
-    <div class="btn-row">
-      <button class="btn" id="submitBtn">Generate / refresh code</button>
-    </div>
-    <div id="codeOut" hidden>
-      <h4>Poster code</h4>
-      <textarea id="posterCode" rows="4" readonly style="font-family:monospace;font-size:.75rem"></textarea>
-      <div class="btn-row">
-        <button class="btn-subtle" id="copyCodeBtn">Copy code</button>
-        <button class="btn" id="toS12">Go to the gallery</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="s12">
-  <p class="eyebrow">Gallery</p>
-  <h2>Lift the flap and vote</h2>
-  <p>Open each poster in Canva and reveal its second layer. Vote for the one that keeps the punch best.</p>
-
-  <h3>Your poster</h3>
-  <div id="galleryOwn"></div>
-
-  <h3>Add posters from other groups</h3>
-  <div class="card">
-    <div class="field">
-      <label for="pasteCodes">Paste poster codes (one per line)</label>
-      <textarea id="pasteCodes" rows="3" style="font-family:monospace;font-size:.75rem"></textarea>
-    </div>
-    <div class="btn-row">
-      <button class="btn-subtle" id="addPostersBtn">Add to gallery</button>
-    </div>
-  </div>
-
-  <div id="galleryOthers"></div>
-
-  <div class="btn-row">
-    <button class="btn" id="toS13">Wrap-up</button>
-  </div>
-</section>
-
-<section class="screen" id="s13">
-  <p class="eyebrow">Wrap-up</p>
+  <p class="eyebrow">Done</p>
   <h2>What stays</h2>
   <div class="card">
     <p class="lede">The video doesn't say “AI is bad”. It says “a mother wouldn't say this, an AI would”.</p>
     <p>A poster works if it makes people think just that: a reply can sound like care without being care.</p>
   </div>
+
+  <div class="card">
+    <h3>Your Canva poster</h3>
+    <div id="finalUrlBox"></div>
+    <p class="hint">Make sure the link opens with view permission. Download the PDF to keep a record of your answers and the poster link.</p>
+    <div class="btn-row">
+      <button class="btn pdf-btn" type="button">Download answers as PDF</button>
+      <button class="btn-ghost btn" id="restartBtn">Start a new group</button>
+    </div>
+    <p class="hint">When the print window opens, choose “Save as PDF” as the destination. “Start a new group” clears all answers from this browser.</p>
+  </div>
+
   <div class="safeguard">
     <b>If something like this is happening to you:</b> if an adult asks you to keep a secret that makes you uncomfortable, it's not a secret you should keep alone. Talk to a counsellor or an adult you trust.
   </div>
-  <div class="btn-row">
-    <button class="btn pdf-btn" type="button">Download answers as PDF</button>
-    <button class="btn-ghost btn" id="restartBtn">Start a new group</button>
-  </div>
-  <p class="hint">When the print window opens, choose “Save as PDF” as the destination. “Start a new group” clears all answers from this browser.</p>
 </section>
 
 </main>
@@ -555,7 +447,6 @@
 <footer>
   <div class="footer-links">
     <span>Privacy: no data is sent to any server. Everything is stored in this browser.</span>
-    <button id="teacherBtn">Teacher mode</button>
   </div>
 </footer>
 
@@ -568,7 +459,6 @@
 
   const NS = 'ai-confidant-v1';
   const STORAGE_KEY = NS + '-state';
-  const TEACHER_CODE = 'TEACHER';
 
   const SCREENS = [
     {id:'s0',  label:'Start'},
@@ -582,9 +472,7 @@
     {id:'s8',  label:'Card'},
     {id:'s9',  label:'Brief'},
     {id:'s10', label:'Canva'},
-    {id:'s11', label:'Submit'},
-    {id:'s12', label:'Gallery'},
-    {id:'s13', label:'Wrap-up'}
+    {id:'s11', label:'Done'}
   ];
   const SCREEN_IDS = SCREENS.map(s => s.id);
 
@@ -614,17 +502,8 @@
     ], examplesShown:false },
     card: { noDiria:'', iaSi:'', senal:'' },
     posterStarted: false,
-    poster: {
-      canvaUrl: '',
-      canvaEmbed: '',
-      zona1: '',
-      zona2: '',
-      eslogan: '',
-      senales: ['','',''],
-      recurso: ''
-    },
-    submission: { submitted:false, why:'', code:'' },
-    gallery: { vote:'', pasted:'' }
+    poster: { canvaUrl:'', canvaEmbed:'' },
+    finished: false
   });
 
   let state = null;
@@ -691,7 +570,7 @@
   function updateChrome(){
     const idx = SCREEN_IDS.indexOf(state.screen);
     const meta = SCREENS[idx] || SCREENS[0];
-    $('progressBar').style.width = ((idx / (SCREEN_IDS.length - 1)) * 100) + '%';
+    $('progressBar').style.width = ((idx / (SCREENS.length - 1)) * 100) + '%';
     $('stepTag').textContent = 'Step ' + (idx + 1) + ' of ' + SCREENS.length + ' · ' + meta.label;
     $('backBtn').hidden = (idx <= 0);
   }
@@ -705,16 +584,10 @@
     if (id === 's6' && state.reveal.revealed) loadOriginal(true);
     if (id === 's10'){
       updateOpenCanvaLink();
-      renderPosterPreview('posterPreview');
     }
     if (id === 's11'){
-      renderPosterPreview('posterPreview2');
-      if (state.submission.submitted && state.submission.code){
-        $('codeOut').hidden = false;
-        $('posterCode').value = state.submission.code;
-      }
+      renderFinalUrl();
     }
-    if (id === 's12') renderGallery();
     if (id === 's7' && state.contrast.examplesShown){
       $('examples').hidden = false;
       $('showExamplesBtn').hidden = true;
@@ -746,22 +619,7 @@
 
     $('pCanvaUrl').value = s.poster.canvaUrl || '';
     $('pCanvaEmbed').value = s.poster.canvaEmbed || '';
-    $('pZona1').value = s.poster.zona1;
-    $('pZona2').value = s.poster.zona2;
-    $('pEslogan').value = s.poster.eslogan;
-    $('pSen1').value = s.poster.senales[0] || '';
-    $('pSen2').value = s.poster.senales[1] || '';
-    $('pSen3').value = s.poster.senales[2] || '';
-    $('pRecurso').value = s.poster.recurso;
-    $('subWhy').value = s.submission.why || '';
-    $('pasteCodes').value = s.gallery.pasted || '';
 
-    if (s.submission.submitted && s.submission.code){
-      $('codeOut').hidden = false;
-      $('posterCode').value = s.submission.code;
-    } else {
-      $('codeOut').hidden = true;
-    }
     if (s.videoSeen){
       $('seenCortadoBtn').disabled = false;
       $('seenHint').textContent = '';
@@ -899,27 +757,14 @@
     });
     $('toS9Back').addEventListener('click', () => go('s9'));
 
-    const pFields = [
-      ['pCanvaUrl', v => state.poster.canvaUrl = v],
-      ['pCanvaEmbed', v => state.poster.canvaEmbed = v],
-      ['pZona1', v => state.poster.zona1 = v],
-      ['pZona2', v => state.poster.zona2 = v],
-      ['pEslogan', v => state.poster.eslogan = v],
-      ['pSen1', v => state.poster.senales[0] = v],
-      ['pSen2', v => state.poster.senales[1] = v],
-      ['pSen3', v => state.poster.senales[2] = v],
-      ['pRecurso', v => state.poster.recurso = v],
-      ['subWhy', v => state.submission.why = v]
-    ];
-    pFields.forEach(([id, setter]) => {
-      const el = $(id);
-      if (!el) return;
-      el.addEventListener('input', e => {
-        setter(e.target.value);
-        save();
-        if (id === 'pCanvaUrl' || id === 'pCanvaEmbed') updateOpenCanvaLink();
-        renderPosterPreview('posterPreview');
-      });
+    $('pCanvaUrl').addEventListener('input', e => {
+      state.poster.canvaUrl = e.target.value;
+      save();
+      updateOpenCanvaLink();
+    });
+    $('pCanvaEmbed').addEventListener('input', e => {
+      state.poster.canvaEmbed = e.target.value;
+      save();
     });
 
     $('openCanvaLink').addEventListener('click', () => {
@@ -929,30 +774,11 @@
 
     $('testEmbedBtn').addEventListener('click', renderEmbedPreview);
 
-    $('toS11').addEventListener('click', () => go('s11'));
-
-    $('submitBtn').addEventListener('click', () => {
-      const code = encodePoster(state.poster, state.members, state.submission.why);
-      state.submission.submitted = true;
-      state.submission.code = code;
+    $('toFinish').addEventListener('click', () => {
+      state.finished = true;
       save();
-      $('codeOut').hidden = false;
-      $('posterCode').value = code;
+      go('s11');
     });
-    $('copyCodeBtn').addEventListener('click', () => {
-      const ta = $('posterCode');
-      ta.select();
-      try { document.execCommand('copy'); } catch(e){}
-      $('copyCodeBtn').textContent = 'Copied';
-      setTimeout(()=> $('copyCodeBtn').textContent = 'Copy code', 1200);
-    });
-    $('toS12').addEventListener('click', () => go('s12'));
-
-    $('pasteCodes').addEventListener('input', e => { state.gallery.pasted = e.target.value; save(); });
-    $('addPostersBtn').addEventListener('click', () => {
-      renderGallery();
-    });
-    $('toS13').addEventListener('click', () => go('s13'));
 
     $('restartBtn').addEventListener('click', () => {
       if (confirm('Start a new group? This will clear all current answers from this browser.')){
@@ -962,7 +788,6 @@
     });
 
     $('backBtn').addEventListener('click', prevScreen);
-    $('teacherBtn').addEventListener('click', openTeacher);
 
     document.querySelectorAll('.pdf-btn').forEach(btn => {
       btn.addEventListener('click', generatePDF);
@@ -1042,143 +867,23 @@
       return;
     }
     wrap.innerHTML =
-      '<p class="hint">If Canva allows embedding for this link, it will appear below. Otherwise use “Open in Canva”.</p>' +
+      '<p class="hint">If Canva allows embedding for this link, it will appear below. Otherwise use “Open my Canva poster”.</p>' +
       '<iframe class="canva-frame" src="' + esc(embed) + '" allowfullscreen loading="lazy" title="Canva poster preview"></iframe>';
   }
 
-  /* ---------- POSTER CARD & GALLERY ---------- */
-
-  function posterCardHTML(p, opts){
-    opts = opts || {};
-    const signs = (p.senales || []).filter(s => s && s.trim());
-    const viewUrl = resolveCanvaViewUrl(p.canvaUrl);
-    const hasCanva = !!(p.canvaUrl && p.canvaUrl.trim());
-    const embed = cleanUrl(p.canvaEmbed) || toCanvaEmbed(p.canvaUrl);
-    let html = '<div class="poster-card">';
-    html += '<p class="poster-eyebrow">Two-layer poster</p>';
-    html += '<h3 class="poster-eslogan">' + esc(p.eslogan || 'Your slogan here') + '</h3>';
-    html += '<div class="poster-bubble">' + esc(p.zona1 || 'A phrase that sounds like care') + '</div>';
-
-    if (hasCanva){
-      html += '<div class="btn-row" style="margin-top:6px">' +
-                '<a class="btn btn-canva" href="' + esc(viewUrl) + '" target="_blank" rel="noopener">Open poster in Canva ↗</a>' +
-              '</div>';
-    }
-
-    if (opts.allowEmbed && embed){
-      html += '<details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Show Canva embed</summary>' +
-              '<iframe class="canva-frame" src="' + esc(embed) + '" allowfullscreen loading="lazy" title="Canva poster"></iframe>' +
-              '</details>';
-    }
-
-    html += '<button class="flap-btn" data-flap>Lift the flap</button>';
-    html += '<div class="poster-flap" data-flapcontent hidden>';
-    html += '<p class="flap-label">What it reveals</p>';
-    html += '<p class="flap-text">' + esc(p.zona2 || '…') + '</p>';
-    if (signs.length){
-      html += '<ul class="flap-signals">' + signs.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
-    }
-    html += '<p class="flap-recurso">' + esc(p.recurso || 'Who to turn to') + '</p>';
-    html += '</div></div>';
-    return html;
-  }
-
-  function attachFlapHandlers(root){
-    if (!root) return;
-    root.querySelectorAll('[data-flap]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.poster-card');
-        const c = card ? card.querySelector('[data-flapcontent]') : null;
-        if (c){ c.hidden = false; btn.hidden = true; }
-      });
-    });
-  }
-
-  function renderPosterPreview(targetId){
-    const el = $(targetId);
-    if (!el) return;
-    el.innerHTML = posterCardHTML(state.poster, { allowEmbed: false });
-    attachFlapHandlers(el);
-  }
-
-  function encodePoster(poster, members, why){
-    const payload = { m: members || '', p: poster, w: why || '' };
-    try {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-    } catch(e){ return ''; }
-  }
-
-  function decodePoster(str){
-    try {
-      const json = decodeURIComponent(escape(atob(str.trim())));
-      const obj = JSON.parse(json);
-      if (!obj || !obj.p) return null;
-      return obj;
-    } catch(e){ return null; }
-  }
-
-  function renderGallery(){
-    renderGalleryOwn();
-    renderGalleryOthers();
-  }
-
-  function renderGalleryOwn(){
-    const el = $('galleryOwn');
-    if (!el) return;
-    if (!state.poster || (!state.poster.zona1 && !state.poster.eslogan && !state.poster.canvaUrl)){
-      el.innerHTML = '<p class="hint">No poster yet. Go back to the Canva step.</p>';
+  function renderFinalUrl(){
+    const wrap = $('finalUrlBox');
+    if (!wrap) return;
+    const raw = (state.poster && state.poster.canvaUrl || '').trim();
+    if (!raw){
+      wrap.innerHTML = '<p class="hint">No Canva link saved. Go back to the previous step if you need to add it.</p>';
       return;
     }
-    el.innerHTML =
-      '<div class="gallery-item">' +
-        '<div class="gallery-meta">' + esc(state.members || 'Your group') + '</div>' +
-        posterCardHTML(state.poster, { allowEmbed: true }) +
+    const url = resolveCanvaViewUrl(raw);
+    wrap.innerHTML =
+      '<div class="url-box">' +
+        '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(raw) + '</a>' +
       '</div>';
-    attachFlapHandlers(el);
-  }
-
-  function renderGalleryOthers(){
-    const el = $('galleryOthers');
-    if (!el) return;
-    const raw = ($('pasteCodes') && $('pasteCodes').value) || '';
-    const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-    if (!lines.length){ el.innerHTML = ''; return; }
-
-    const items = [];
-    lines.forEach(line => {
-      const obj = decodePoster(line);
-      if (obj) items.push(obj);
-    });
-
-    if (!items.length){
-      el.innerHTML = '<p class="hint">No code could be read. Check it is complete.</p>';
-      return;
-    }
-
-    let html = '';
-    items.forEach((item, i) => {
-      const p = item.p || {};
-      const label = item.m || ('Poster ' + (i+1));
-      const voteVal = item.m || ('poster-' + i);
-      html +=
-        '<div class="gallery-item">' +
-          '<div class="gallery-meta">' + esc(label) + '</div>' +
-          posterCardHTML(p, { allowEmbed: true }) +
-          (item.w ? '<p class="hint"><b>Why it keeps the punch:</b> ' + esc(item.w) + '</p>' : '') +
-          '<div class="vote-row">' +
-            '<label><input type="radio" name="vote" value="' + esc(voteVal) + '"> Vote for this one</label>' +
-          '</div>' +
-        '</div>';
-    });
-    el.innerHTML = html;
-
-    attachFlapHandlers(el);
-    el.querySelectorAll('input[name=vote]').forEach(r => {
-      r.addEventListener('change', () => {
-        state.gallery.vote = r.value;
-        save();
-      });
-    });
   }
 
   /* ---------- Answers PDF ---------- */
@@ -1201,7 +906,7 @@
     if (s.members) parts.push('<p style="margin:.2em 0"><b>Group members:</b> ' + esc(s.members) + '</p>');
     parts.push('</div>');
 
-    parts.push('<h2>Part 1 · The scene</h2>');
+    parts.push('<h2>The scene</h2>');
 
     parts.push('<h3>Reaction</h3>');
     parts.push('<p><b>What do you think of the mother\'s reply?</b><br>' + nl2br(s.reaction.opinion) + '</p>');
@@ -1230,30 +935,12 @@
     parts.push('<p><b>An AI would, because…</b><br>' + nl2br(s.card.iaSi) + '</p>');
     parts.push('<p><b>A sign that you\'re talking to an AI…</b><br>' + nl2br(s.card.senal) + '</p>');
 
-    if (s.posterStarted || s.submission.submitted || (s.poster && (s.poster.canvaUrl || s.poster.eslogan || s.poster.zona1))){
-      parts.push('<h2>Part 2 · The poster (Canva)</h2>');
-      if (s.poster.canvaUrl){
-        parts.push('<p><b>Canva link:</b> <a href="' + esc(resolveCanvaViewUrl(s.poster.canvaUrl)) + '">' + esc(s.poster.canvaUrl) + '</a></p>');
-      } else {
-        parts.push('<p><b>Canva link:</b> <span style="color:#999">(no link yet)</span></p>');
-      }
-      if (s.poster.canvaEmbed){
-        parts.push('<p><b>Canva embed link:</b> ' + esc(s.poster.canvaEmbed) + '</p>');
-      }
-      parts.push('<p><b>Zone 1 · Phrase that sounds like care:</b><br>' + nl2br(s.poster.zona1) + '</p>');
-      parts.push('<p><b>Zone 2 · What it reveals:</b><br>' + nl2br(s.poster.zona2) + '</p>');
-      parts.push('<p><b>Slogan:</b> ' + (s.poster.eslogan ? esc(s.poster.eslogan) : '<span style="color:#999">(no answer)</span>') + '</p>');
-      const signs = (s.poster.senales || []).filter(x => x && x.trim());
-      if (signs.length){
-        parts.push('<p><b>Warning signs:</b></p><ul>' + signs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
-      } else {
-        parts.push('<p><b>Warning signs:</b> <span style="color:#999">(no answer)</span></p>');
-      }
-      parts.push('<p><b>School support resource:</b> ' + (s.poster.recurso ? esc(s.poster.recurso) : '<span style="color:#999">(no answer)</span>') + '</p>');
-      parts.push('<p><b>Why the poster keeps the punch:</b><br>' + nl2br(s.submission.why) + '</p>');
-      if (s.gallery.vote){
-        parts.push('<p><b>Gallery vote:</b> ' + esc(s.gallery.vote) + '</p>');
-      }
+    parts.push('<h2>The poster (Canva)</h2>');
+    const rawUrl = (s.poster && s.poster.canvaUrl || '').trim();
+    if (rawUrl){
+      parts.push('<p><b>Canva link:</b><br><a href="' + esc(resolveCanvaViewUrl(rawUrl)) + '">' + esc(rawUrl) + '</a></p>');
+    } else {
+      parts.push('<p><b>Canva link:</b> <span style="color:#999">(no link saved)</span></p>');
     }
 
     const style =
@@ -1313,52 +1000,6 @@
       win.focus();
       setTimeout(() => win.print(), 300);
     }
-  }
-
-  /* ---------- Teacher mode ---------- */
-
-  function openTeacher(){
-    const code = prompt('Teacher code:');
-    if (code !== TEACHER_CODE) return;
-
-    const modal = document.createElement('div');
-    modal.className = 'modal';
-    modal.innerHTML =
-      '<div class="modal-card">' +
-        '<h3>Teacher mode</h3>' +
-        '<div class="field">' +
-          '<label>Build class gallery</label>' +
-          '<p class="hint">Paste one or more poster codes (one per line) and they will all be rendered with their Canva links and two-layer cards.</p>' +
-          '<textarea id="tCodes" rows="4" style="font-family:monospace;font-size:.75rem"></textarea>' +
-          '<div class="btn-row"><button class="btn-subtle" id="tRender">Render</button></div>' +
-          '<div id="tOut"></div>' +
-        '</div>' +
-        '<div class="btn-row">' +
-          '<button class="btn" id="tClose">Close</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
-
-    modal.querySelector('#tClose').addEventListener('click', () => modal.remove());
-    modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
-
-    modal.querySelector('#tRender').addEventListener('click', () => {
-      const out = modal.querySelector('#tOut');
-      const raw = modal.querySelector('#tCodes').value;
-      const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
-      const items = lines.map(decodePoster).filter(Boolean);
-      if (!items.length){ out.innerHTML = '<p class="hint">No valid codes.</p>'; return; }
-      out.innerHTML = items.map((item, i) => {
-        const p = item.p || {};
-        const label = item.m || ('Poster ' + (i+1));
-        return '<div class="gallery-item">' +
-          '<div class="gallery-meta">' + esc(label) + '</div>' +
-          posterCardHTML(p, { allowEmbed: true }) +
-          (item.w ? '<p class="hint"><b>Why it keeps the punch:</b> ' + esc(item.w) + '</p>' : '') +
-        '</div>';
-      }).join('');
-      attachFlapHandlers(out);
-    });
   }
 
   function init(){
