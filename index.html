@@ -86,15 +86,15 @@
   .examples{background:var(--ok-soft);border:1px solid #cfe0b8;border-radius:12px;padding:14px 16px;margin-top:12px;font-size:.93rem}
   .examples .ex{margin:10px 0}
   .examples .ex b{color:var(--ok)}
-  .canva-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-  .canva-frame{
-    width:100%;height:420px;border:1px solid var(--line);border-radius:12px;
-    background:#fff;margin:10px 0 16px;
-  }
   .url-box{
     background:var(--accent-soft);border:1px solid #f0d8c4;border-radius:12px;
     padding:12px 16px;word-break:break-all;font-size:.92rem;
   }
+  .warn-box{
+    background:#fff8f1;border:1px solid #f0d8c4;border-radius:12px;
+    padding:14px 16px;font-size:.92rem;margin:14px 0;
+  }
+  .warn-box b{color:var(--accent)}
   .saved{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#fff;font-size:.78rem;
     padding:7px 12px;border-radius:999px;opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:50}
   .saved.show{opacity:.92}
@@ -391,28 +391,23 @@
 <section class="screen" id="s10">
   <p class="eyebrow">The poster · Link</p>
   <h2>Paste your Canva link</h2>
-  <p>Paste the link to your Canva poster. You'll be able to open it and check it before finishing.</p>
+  <p>Paste the public link to your Canva poster so your teacher and classmates can see it.</p>
 
   <div class="card">
-    <div class="field">
-      <label for="pCanvaUrl">Canva link (view link)</label>
-      <input type="url" id="pCanvaUrl" placeholder="https://www.canva.com/design/.../view" autocomplete="off">
-      <p class="hint">In Canva: Share → Anyone with the link → Can view → Copy link.</p>
-    </div>
-    <div class="field">
-      <label for="pCanvaEmbed">Optional: Canva embed link</label>
-      <input type="url" id="pCanvaEmbed" placeholder="https://www.canva.com/design/.../view?embed" autocomplete="off">
-      <p class="hint">You can also paste the exact embed link from Canva (Share → More → Embed) if you want to preview it here.</p>
+    <div class="warn-box">
+      <b>Important: make sure it is a public view link, not an edit link.</b><br>
+      In Canva, click <b>Share</b> → <b>Anyone with the link</b> → <b>Can view</b> → <b>Copy link</b>.<br>
+      Do <b>not</b> paste the URL from your browser bar while editing (it usually ends in <code>/edit</code> or asks for login). The link you paste should end in <code>/view</code> (or <code>/watch</code>) and open without asking for permission.
     </div>
 
-    <div class="canva-bar">
-      <a class="btn btn-canva" id="openCanvaLink" href="https://www.canva.com/" target="_blank" rel="noopener">Open my Canva poster ↗</a>
-      <button class="btn-subtle" id="testEmbedBtn" type="button">Preview embed</button>
+    <div class="field">
+      <label for="pCanvaUrl">Canva poster link (public view link)</label>
+      <input type="url" id="pCanvaUrl" placeholder="https://www.canva.com/design/.../view" autocomplete="off">
+      <p class="hint">If the link contains <code>/edit</code>, change the sharing settings in Canva and copy the view link again.</p>
     </div>
-    <div id="embedPreview"></div>
 
     <div class="btn-row">
-      <button class="btn" id="toFinish">Finish</button>
+      <button class="btn" id="toFinish">Next</button>
       <button class="btn-ghost btn" id="toS9Back">Back to brief</button>
     </div>
   </div>
@@ -429,12 +424,19 @@
   <div class="card">
     <h3>Your Canva poster</h3>
     <div id="finalUrlBox"></div>
-    <p class="hint">Make sure the link opens with view permission. Download the PDF to keep a record of your answers and the poster link.</p>
+    <div id="urlWarning" class="warn-box" hidden>
+      <b>Warning:</b> this link looks like an edit link (it contains <code>/edit</code>). Go back and paste the public <b>Can view</b> link instead.
+    </div>
+
     <div class="btn-row">
+      <a class="btn btn-canva" id="visibilityCheckBtn" href="#" target="_blank" rel="noopener noreferrer">Make sure your Canva is visible ↗</a>
       <button class="btn pdf-btn" type="button">Download answers as PDF</button>
       <button class="btn-ghost btn" id="restartBtn">Start a new group</button>
     </div>
-    <p class="hint">When the print window opens, choose “Save as PDF” as the destination. “Start a new group” clears all answers from this browser.</p>
+    <p class="hint">
+      <b>Make sure your Canva is visible:</b> this opens your pasted link in a new tab. To check it properly, copy the link into a <b>private / incognito window</b>. If Canva asks you to log in or shows editing tools, your poster is not public yet — go back and set <b>Share → Anyone with the link → Can view</b>.
+    </p>
+    <p class="hint">When the print window opens for the PDF, choose “Save as PDF” as the destination. “Start a new group” clears all answers from this browser.</p>
   </div>
 
   <div class="safeguard">
@@ -502,7 +504,7 @@
     ], examplesShown:false },
     card: { noDiria:'', iaSi:'', senal:'' },
     posterStarted: false,
-    poster: { canvaUrl:'', canvaEmbed:'' },
+    poster: { canvaUrl:'' },
     finished: false
   });
 
@@ -582,12 +584,7 @@
 
   function onEnter(id){
     if (id === 's6' && state.reveal.revealed) loadOriginal(true);
-    if (id === 's10'){
-      updateOpenCanvaLink();
-    }
-    if (id === 's11'){
-      renderFinalUrl();
-    }
+    if (id === 's11') renderFinalUrl();
     if (id === 's7' && state.contrast.examplesShown){
       $('examples').hidden = false;
       $('showExamplesBtn').hidden = true;
@@ -617,8 +614,7 @@
     $('cardIaSi').value = s.card.iaSi;
     $('cardSenal').value = s.card.senal;
 
-    $('pCanvaUrl').value = s.poster.canvaUrl || '';
-    $('pCanvaEmbed').value = s.poster.canvaEmbed || '';
+    $('pCanvaUrl').value = (s.poster && s.poster.canvaUrl) || '';
 
     if (s.videoSeen){
       $('seenCortadoBtn').disabled = false;
@@ -760,21 +756,15 @@
     $('pCanvaUrl').addEventListener('input', e => {
       state.poster.canvaUrl = e.target.value;
       save();
-      updateOpenCanvaLink();
     });
-    $('pCanvaEmbed').addEventListener('input', e => {
-      state.poster.canvaEmbed = e.target.value;
-      save();
-    });
-
-    $('openCanvaLink').addEventListener('click', () => {
-      const url = resolveCanvaViewUrl(state.poster.canvaUrl);
-      if (url) $('openCanvaLink').href = url;
-    });
-
-    $('testEmbedBtn').addEventListener('click', renderEmbedPreview);
 
     $('toFinish').addEventListener('click', () => {
+      const url = ($('pCanvaUrl').value || '').trim();
+      if (!url){
+        $('pCanvaUrl').focus();
+        return;
+      }
+      state.poster.canvaUrl = url;
       state.finished = true;
       save();
       go('s11');
@@ -821,7 +811,7 @@
     $('revealBtn').hidden = true;
   }
 
-  /* ---------- CANVA helpers ---------- */
+  /* ---------- URL helpers ---------- */
 
   function cleanUrl(u){
     const s = String(u || '').trim();
@@ -831,59 +821,34 @@
     return s;
   }
 
-  function resolveCanvaViewUrl(raw){
-    const u = cleanUrl(raw);
-    return u || 'https://www.canva.com/';
-  }
-
-  function toCanvaEmbed(raw){
-    const u = cleanUrl(raw);
-    if (!u) return '';
-    try {
-      const url = new URL(u);
-      if (!/canva\.com$/i.test(url.hostname) && !/\.canva\.com$/i.test(url.hostname)) return '';
-      const p = url.pathname;
-      if (/\/view\/?$/i.test(p)) return url.origin + p.replace(/\/?$/, '') + '?embed';
-      if (/\/watch\/?$/i.test(p)) return url.origin + p.replace(/\/?$/, '') + '?embed';
-      if (/\/present\/?$/i.test(p)) return url.origin + p.replace(/\/present\/?$/i, '/view?embed');
-      if (url.searchParams.has('embed')) return url.toString();
-      return url.origin + p.replace(/\/?$/, '') + '?embed';
-    } catch(e){ return ''; }
-  }
-
-  function updateOpenCanvaLink(){
-    const url = resolveCanvaViewUrl(state && state.poster ? state.poster.canvaUrl : '');
-    const a = $('openCanvaLink');
-    if (a) a.href = url;
-  }
-
-  function renderEmbedPreview(){
-    const wrap = $('embedPreview');
-    if (!wrap) return;
-    const explicit = cleanUrl(state.poster.canvaEmbed);
-    const embed = explicit || toCanvaEmbed(state.poster.canvaUrl);
-    if (!embed){
-      wrap.innerHTML = '<p class="hint">Paste a Canva view link or an embed link first.</p>';
-      return;
-    }
-    wrap.innerHTML =
-      '<p class="hint">If Canva allows embedding for this link, it will appear below. Otherwise use “Open my Canva poster”.</p>' +
-      '<iframe class="canva-frame" src="' + esc(embed) + '" allowfullscreen loading="lazy" title="Canva poster preview"></iframe>';
+  function looksLikeEditUrl(u){
+    const s = cleanUrl(u);
+    if (!s) return false;
+    return /\/edit(\/|\?|$)/i.test(s) || /[?&]mode=edit/i.test(s);
   }
 
   function renderFinalUrl(){
-    const wrap = $('finalUrlBox');
-    if (!wrap) return;
+    const box = $('finalUrlBox');
+    const warn = $('urlWarning');
+    const btn = $('visibilityCheckBtn');
+    if (!box) return;
     const raw = (state.poster && state.poster.canvaUrl || '').trim();
     if (!raw){
-      wrap.innerHTML = '<p class="hint">No Canva link saved. Go back to the previous step if you need to add it.</p>';
+      box.innerHTML = '<p class="hint">No Canva link saved. Go back to the previous step if you need to add it.</p>';
+      if (warn) warn.hidden = true;
+      if (btn) btn.hidden = true;
       return;
     }
-    const url = resolveCanvaViewUrl(raw);
-    wrap.innerHTML =
+    const url = cleanUrl(raw);
+    box.innerHTML =
       '<div class="url-box">' +
-        '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(raw) + '</a>' +
+        '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(raw) + '</a>' +
       '</div>';
+    if (warn) warn.hidden = !looksLikeEditUrl(raw);
+    if (btn){
+      btn.hidden = false;
+      btn.href = url;
+    }
   }
 
   /* ---------- Answers PDF ---------- */
@@ -938,7 +903,7 @@
     parts.push('<h2>The poster (Canva)</h2>');
     const rawUrl = (s.poster && s.poster.canvaUrl || '').trim();
     if (rawUrl){
-      parts.push('<p><b>Canva link:</b><br><a href="' + esc(resolveCanvaViewUrl(rawUrl)) + '">' + esc(rawUrl) + '</a></p>');
+      parts.push('<p><b>Canva link:</b><br><a href="' + esc(cleanUrl(rawUrl)) + '">' + esc(rawUrl) + '</a></p>');
     } else {
       parts.push('<p><b>Canva link:</b> <span style="color:#999">(no link saved)</span></p>');
     }
